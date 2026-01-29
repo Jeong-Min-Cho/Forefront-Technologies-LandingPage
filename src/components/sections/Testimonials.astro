@@ -1,0 +1,63 @@
+---
+// Industries and contract vehicles section
+const industries = [
+  'Federal Government',
+  'State & Local Government',
+  'Financial Services',
+  'Healthcare',
+  'Legal',
+  'Manufacturing',
+];
+
+const contractVehicles = [
+  'GSA / MAS Contract',
+  'NASA SEWP',
+  'ITES-SW 2',
+  'NASPO Master Agreement',
+  'Carahsoft',
+];
+---
+
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Industries we serve
+        </h2>
+        <p class="text-text-muted mb-8">
+          We work with organizations across regulated industries where document management, records retention, and compliance are critical.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {industries.map((industry) => (
+            <span class="px-4 py-2 bg-slate-100 text-text-dark rounded-full text-sm font-medium">
+              {industry}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-8 border border-slate-200">
+        <h3 class="text-xl font-semibold text-dark-blue mb-4">Federal Contract Vehicles</h3>
+        <p class="text-text-muted mb-6">
+          We're available through multiple government contract vehicles for streamlined procurement.
+        </p>
+        <ul class="space-y-2 mb-6">
+          {contractVehicles.map((vehicle) => (
+            <li class="flex items-center gap-2 text-text-dark">
+              <svg class="w-4 h-4 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              {vehicle}
+            </li>
+          ))}
+        </ul>
+        <a href="/resources" class="inline-flex items-center gap-2 text-primary-blue font-medium hover:underline">
+          View all contract vehicles
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,159 @@
+---
+import MobileMenu from './MobileMenu.astro';
+
+const navigation = {
+  products: {
+    label: 'Products',
+    items: [
+      { name: 'OpenText Documentum', href: '/products/opentext-documentum', description: 'Enterprise content management platform' },
+      { name: 'D2 SmartView', href: '/products/d2-smartview', description: 'Advanced Documentum interface' },
+      { name: 'DocuSign eSignature', href: '/products/docusign-esignature', description: 'Electronic signature solutions' },
+      { name: 'Appian', href: '/products/appian', description: 'Low-code platform & case management' },
+      { name: 'All Products', href: '/products', description: 'View our complete product portfolio' },
+    ]
+  },
+  services: {
+    label: 'Services',
+    items: [
+      { name: 'Consulting', href: '/services/consulting', description: 'Expert guidance for your projects' },
+      { name: 'Migration Services', href: '/services/migration', description: 'Seamless content migration' },
+      { name: 'Training', href: '/services/training', description: 'Comprehensive training programs' },
+      { name: 'Support', href: '/services/support', description: 'Ongoing technical support' },
+      { name: 'All Services', href: '/services', description: 'Explore all our services' },
+    ]
+  },
+  partners: {
+    label: 'Partners',
+    items: [
+      { name: 'OpenText', href: '/partners/opentext', description: 'Original Documentum partner since 1998' },
+      { name: 'DocuSign', href: '/partners/docusign', description: 'Certified solutions partner' },
+      { name: 'Appian', href: '/partners/appian', description: 'Low-code platform partner' },
+      { name: 'All Partners', href: '/partners', description: 'View all our partnerships' },
+    ]
+  }
+};
+
+const directLinks = [
+  { name: 'Resources', href: '/resources' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center group">
+        <img src="/FFTForefront+Logo.gif" alt="Forefront Technologies" class="h-10 w-auto" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <!-- Dropdown Menus -->
+        {Object.entries(navigation).map(([key, { label, items }]) => (
+          <div class="nav-item relative group">
+            <button class="flex items-center gap-1.5 px-4 py-2 text-text-dark hover:text-primary-blue font-medium transition-colors">
+              {label}
+              <svg class="w-4 h-4 text-text-muted group-hover:text-primary-blue transition-all group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <!-- Dropdown -->
+            <div class="mega-menu absolute top-full left-0 pt-2">
+              <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-4 min-w-[280px]">
+                <div class="space-y-1">
+                  {items.map((item) => (
+                    <a
+                      href={item.href}
+                      class="block px-4 py-3 rounded-lg hover:bg-light-gray transition-colors group/item"
+                    >
+                      <span class="block font-medium text-text-dark group-hover/item:text-primary-blue transition-colors">
+                        {item.name}
+                      </span>
+                      <span class="text-sm text-text-muted">
+                        {item.description}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <!-- Direct Links -->
+        {directLinks.map((link) => (
+          <a
+            href={link.href}
+            class="px-4 py-2 text-text-dark hover:text-primary-blue font-medium transition-colors"
+          >
+            {link.name}
+          </a>
+        ))}
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="hidden lg:flex items-center gap-4">
+        <a
+          href="https://support.fftechnologies.com"
+          class="text-text-muted hover:text-primary-blue font-medium transition-colors"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Customer Portal
+        </a>
+        <a
+          href="/contact"
+          class="bg-primary-blue text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-accent-blue transition-colors btn-primary"
+        >
+          Contact Us
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-button"
+        class="lg:hidden p-2 text-text-dark hover:text-primary-blue transition-colors"
+        aria-label="Open menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <MobileMenu navigation={navigation} directLinks={directLinks} />
+</header>
+
+<!-- Spacer for fixed header -->
+<div class="h-20"></div>
+
+<script>
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuClose = document.getElementById('mobile-menu-close');
+  const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+  function openMenu() {
+    mobileMenu?.classList.remove('translate-x-full');
+    mobileMenuOverlay?.classList.remove('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu?.classList.add('translate-x-full');
+    mobileMenuOverlay?.classList.add('opacity-0', 'pointer-events-none');
+    document.body.style.overflow = '';
+  }
+
+  mobileMenuButton?.addEventListener('click', openMenu);
+  mobileMenuClose?.addEventListener('click', closeMenu);
+  mobileMenuOverlay?.addEventListener('click', closeMenu);
+
+  // Close menu on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>

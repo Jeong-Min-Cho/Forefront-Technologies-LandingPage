@@ -1,0 +1,162 @@
+---
+// Video showcase section with impressive play button
+---
+
+<section class="py-24 bg-gradient-to-br from-slate-900 via-slate-800 to-primary-blue relative overflow-hidden">
+  <!-- Background decorative elements -->
+  <div class="absolute inset-0 opacity-30">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary-blue rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-accent-blue rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- Section Header -->
+    <div class="text-center mb-12">
+      <p class="text-sky-400 text-sm uppercase tracking-widest font-semibold mb-3">See Us In Action</p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white font-display mb-4">
+        Discover Forefront Technologies
+      </h2>
+      <p class="text-white/70 text-lg max-w-2xl mx-auto">
+        Learn how we help organizations transform their document management with enterprise-grade solutions.
+      </p>
+    </div>
+
+    <!-- Video Container -->
+    <div class="relative group cursor-pointer" id="video-container">
+      <!-- Video element (hidden until play) -->
+      <video
+        id="showcase-video"
+        class="w-full aspect-video rounded-2xl shadow-2xl hidden"
+        controls
+        preload="metadata"
+      >
+        <source src="/forefront_technologies+(Original)-v.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Thumbnail/Poster overlay -->
+      <div id="video-poster" class="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 transition-all duration-500">
+        <!-- Video as poster (muted, showing first frame) -->
+        <video
+          class="w-full aspect-video object-cover"
+          muted
+          preload="metadata"
+          poster=""
+        >
+          <source src="/forefront_technologies+(Original)-v.mp4#t=0.5" type="video/mp4" />
+        </video>
+
+        <!-- Gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+        <!-- Play button -->
+        <div class="absolute inset-0 flex items-center justify-center">
+          <button
+            id="play-button"
+            class="group/btn relative"
+            aria-label="Play video"
+          >
+            <!-- Pulse rings - slower animation -->
+            <span class="absolute -inset-4 rounded-full bg-white/20 pulse-slow"></span>
+            <span class="absolute -inset-8 rounded-full bg-white/10 pulse-slower"></span>
+
+            <!-- Main button -->
+            <span class="relative flex items-center justify-center w-24 h-24 md:w-32 md:h-32 rounded-full bg-white shadow-xl group-hover/btn:scale-110 transition-transform duration-300">
+              <!-- Play icon -->
+              <svg class="w-10 h-10 md:w-12 md:h-12 text-primary-blue ml-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Bottom info bar -->
+        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-white font-semibold text-lg md:text-xl">Company Overview</p>
+              <p class="text-white/60 text-sm">Watch our story</p>
+            </div>
+            <div class="flex items-center gap-2 text-white/60 text-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="video-duration">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative corner accents -->
+      <div class="absolute -top-2 -left-2 w-16 h-16 border-t-2 border-l-2 border-primary-blue/50 rounded-tl-3xl"></div>
+      <div class="absolute -bottom-2 -right-2 w-16 h-16 border-b-2 border-r-2 border-primary-blue/50 rounded-br-3xl"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const playButton = document.getElementById('play-button');
+  const videoPoster = document.getElementById('video-poster');
+  const showcaseVideo = document.getElementById('showcase-video') as HTMLVideoElement;
+  const durationDisplay = document.getElementById('video-duration');
+
+  // Get video duration
+  showcaseVideo?.addEventListener('loadedmetadata', () => {
+    const duration = showcaseVideo.duration;
+    const minutes = Math.floor(duration / 60);
+    const seconds = Math.floor(duration % 60);
+    if (durationDisplay) {
+      durationDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    }
+  });
+
+  // Play video on click
+  playButton?.addEventListener('click', () => {
+    if (videoPoster && showcaseVideo) {
+      videoPoster.classList.add('hidden');
+      showcaseVideo.classList.remove('hidden');
+      showcaseVideo.play();
+    }
+  });
+
+  // Reset on video end
+  showcaseVideo?.addEventListener('ended', () => {
+    if (videoPoster && showcaseVideo) {
+      showcaseVideo.classList.add('hidden');
+      videoPoster.classList.remove('hidden');
+      showcaseVideo.currentTime = 0;
+    }
+  });
+</script>
+
+<style>
+  /* Slow pulse animations */
+  .pulse-slow {
+    animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .pulse-slower {
+    animation: pulse-slower 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.4;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.1;
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes pulse-slower {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.05;
+      transform: scale(1.15);
+    }
+  }
+</style>

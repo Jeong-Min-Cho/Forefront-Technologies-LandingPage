@@ -1,0 +1,51 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="py-20 bg-primary-blue text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Content -->
+      <div>
+        <p class="text-white/70 text-sm uppercase tracking-wider mb-4">Featured</p>
+        <h2 class="text-3xl sm:text-4xl font-bold font-display mb-6">
+          DocuSign Documentum Connector
+        </h2>
+        <p class="text-white/80 text-lg leading-relaxed mb-6">
+          Our cutting-edge connector seamlessly integrates DocuSign and Documentum to streamline your document management processes. Designed to enhance efficiency and productivity for your business.
+        </p>
+
+        <div class="space-y-3 mb-8 text-white/80">
+          <p>• Send documents for signature directly from Documentum</p>
+          <p>• Signed documents automatically filed back to repository</p>
+          <p>• Complete audit trail and signature verification</p>
+          <p>• Works with D2 SmartView and existing workflows</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <Button href="/products/docusign-connector" variant="white">
+            Download Brochure
+          </Button>
+          <Button href="/contact" variant="outline-light">
+            Request a Demo
+          </Button>
+        </div>
+      </div>
+
+      <!-- Simple visual -->
+      <div class="hidden lg:block">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </div>
+            <p class="text-white font-semibold mb-2">DocuSign + Documentum</p>
+            <p class="text-white/60 text-sm">Seamless integration for enterprise workflows</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

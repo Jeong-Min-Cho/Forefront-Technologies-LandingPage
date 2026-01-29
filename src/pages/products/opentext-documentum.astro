@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  {
+    title: 'Document Lifecycle Management',
+    description: 'Manage documents from creation to archival with automated workflows, version control, and retention policies.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  },
+  {
+    title: 'Advanced Workflow Automation',
+    description: 'Design and deploy complex business processes with intuitive workflow tools and approval routing.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>`,
+  },
+  {
+    title: 'Enterprise Security',
+    description: 'Role-based access control, encryption, and audit trails ensure your content is protected and compliant.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>`,
+  },
+  {
+    title: 'Records Management',
+    description: 'Comprehensive records management with retention schedules, legal holds, and disposition processing.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>`,
+  },
+  {
+    title: 'Integration Capabilities',
+    description: 'Connect with Microsoft Office, SharePoint, SAP, and other enterprise systems through native integrations.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>`,
+  },
+  {
+    title: 'Cloud & Hybrid Deployment',
+    description: 'Deploy on-premises, in the cloud, or hybrid to meet your organization\'s infrastructure requirements.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>`,
+  },
+];
+
+const useCases = [
+  'Contract Management',
+  'Invoice Processing',
+  'HR Document Management',
+  'Engineering Documents',
+  'Legal Case Files',
+  'Healthcare Records',
+  'Financial Services',
+  'Government Agencies',
+];
+---
+
+<BaseLayout
+  title="OpenText Documentum | Enterprise Content Management | Forefront Technologies"
+  description="OpenText Documentum enterprise content management platform. Document lifecycle management, workflow automation, records management, and compliance solutions."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Product</Badge>
+            <Badge variant="default" class="bg-white/20 text-white">Enterprise</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            OpenText Documentum
+          </h1>
+          <p class="text-xl text-white/80 mb-8 leading-relaxed">
+            The industry-leading enterprise content management platform for managing
+            documents, digital assets, and business processes across your organization.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Request Demo
+            </Button>
+            <Button href="/resources" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Download Datasheet
+            </Button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <div class="text-3xl font-bold mb-1">25+</div>
+                <div class="text-sm text-white/70">Years in Market</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <div class="text-3xl font-bold mb-1">10K+</div>
+                <div class="text-sm text-white/70">Global Customers</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <div class="text-3xl font-bold mb-1">1B+</div>
+                <div class="text-sm text-white/70">Documents Managed</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <div class="text-3xl font-bold mb-1">50+</div>
+                <div class="text-sm text-white/70">Integrations</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Enterprise-Grade Capabilities
+        </h2>
+        <p class="text-lg text-text-muted">
+          Comprehensive features to manage your organization's content at scale.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-2xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={feature.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2">
+              {feature.title}
+            </h3>
+            <p class="text-text-muted text-sm">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Use Cases</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Solutions for Every Industry
+          </h2>
+          <p class="text-text-muted mb-8">
+            Documentum is trusted by organizations across industries to manage their
+            most critical content and business processes.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {useCases.map((useCase) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                {useCase}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Why Choose Documentum?
+          </h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="text-primary-blue font-bold text-sm">1</span>
+              </div>
+              <div>
+                <div class="font-semibold text-text-dark">Proven at Scale</div>
+                <div class="text-sm text-text-muted">Manages billions of documents for global enterprises</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="text-primary-blue font-bold text-sm">2</span>
+              </div>
+              <div>
+                <div class="font-semibold text-text-dark">Regulatory Compliance</div>
+                <div class="text-sm text-text-muted">Built-in support for FDA, HIPAA, SOX, and more</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="text-primary-blue font-bold text-sm">3</span>
+              </div>
+              <div>
+                <div class="font-semibold text-text-dark">Flexible Deployment</div>
+                <div class="text-sm text-text-muted">On-premises, cloud, or hybrid options available</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="text-primary-blue font-bold text-sm">4</span>
+              </div>
+              <div>
+                <div class="font-semibold text-text-dark">Expert Support</div>
+                <div class="text-sm text-text-muted">24+ years of implementation experience from Forefront</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <Badge variant="primary" class="mb-4">Related Services</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Complete Solution Support
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <Card href="/services/consulting" variant="bordered" padding="lg">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2">Implementation</h3>
+          <p class="text-text-muted text-sm mb-4">
+            Expert deployment and configuration services for Documentum.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+        <Card href="/services/migration-services" variant="bordered" padding="lg">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2">Migration</h3>
+          <p class="text-text-muted text-sm mb-4">
+            Seamless content migration from legacy systems to Documentum.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+        <Card href="/services/training" variant="bordered" padding="lg">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2">Training</h3>
+          <p class="text-text-muted text-sm mb-4">
+            Comprehensive training programs for administrators and users.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

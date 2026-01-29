@@ -1,0 +1,131 @@
+---
+interface NavItem {
+  name: string;
+  href: string;
+  description: string;
+}
+
+interface NavSection {
+  label: string;
+  items: NavItem[];
+}
+
+interface Props {
+  navigation: Record<string, NavSection>;
+  directLinks: { name: string; href: string }[];
+}
+
+const { navigation, directLinks } = Astro.props;
+---
+
+<!-- Overlay -->
+<div
+  id="mobile-menu-overlay"
+  class="fixed inset-0 bg-black/50 z-40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"
+></div>
+
+<!-- Mobile Menu Panel -->
+<div
+  id="mobile-menu"
+  class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-50 transform translate-x-full transition-transform duration-300 ease-out lg:hidden"
+>
+  <div class="flex flex-col h-full">
+    <!-- Header -->
+    <div class="flex items-center justify-between p-4 border-b border-gray-100">
+      <span class="text-lg font-bold text-dark-blue font-display">Menu</span>
+      <button
+        id="mobile-menu-close"
+        class="p-2 text-text-muted hover:text-text-dark transition-colors"
+        aria-label="Close menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto py-4">
+      <!-- Dropdown Sections -->
+      {Object.entries(navigation).map(([key, { label, items }]) => (
+        <div class="accordion-item border-b border-gray-50">
+          <button
+            class="accordion-button w-full flex items-center justify-between px-4 py-3 text-left font-medium text-text-dark hover:bg-light-gray transition-colors"
+            data-accordion={key}
+          >
+            {label}
+            <svg class="accordion-icon w-5 h-5 text-text-muted transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content hidden px-4 pb-3">
+            <div class="space-y-1 pl-4 border-l-2 border-primary-blue/20">
+              {items.map((item) => (
+                <a
+                  href={item.href}
+                  class="block py-2 px-3 text-text-muted hover:text-primary-blue hover:bg-light-gray rounded-lg transition-colors"
+                >
+                  {item.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <!-- Direct Links -->
+      <div class="px-4 py-2 space-y-1">
+        {directLinks.map((link) => (
+          <a
+            href={link.href}
+            class="block py-3 font-medium text-text-dark hover:text-primary-blue transition-colors"
+          >
+            {link.name}
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <!-- Footer -->
+    <div class="p-4 border-t border-gray-100 space-y-3">
+      <a
+        href="https://portal.fftechnologies.com"
+        class="block w-full text-center py-3 text-text-muted hover:text-primary-blue font-medium transition-colors"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Customer Portal
+      </a>
+      <a
+        href="/contact"
+        class="block w-full bg-primary-blue text-white py-3 rounded-lg font-semibold text-center hover:bg-accent-blue transition-colors"
+      >
+        Get Started
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Accordion functionality
+  document.querySelectorAll('.accordion-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('.accordion-icon');
+
+      // Toggle current
+      content?.classList.toggle('hidden');
+      icon?.classList.toggle('rotate-180');
+
+      // Close others (optional - remove if you want multiple open)
+      document.querySelectorAll('.accordion-button').forEach((otherButton) => {
+        if (otherButton !== button) {
+          const otherContent = otherButton.nextElementSibling;
+          const otherIcon = otherButton.querySelector('.accordion-icon');
+          otherContent?.classList.add('hidden');
+          otherIcon?.classList.remove('rotate-180');
+        }
+      });
+    });
+  });
+</script>

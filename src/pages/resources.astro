@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+import CTA from '../components/sections/CTA.astro';
+
+const resources = [
+  {
+    title: 'OpenText Documentum Best Practices Guide',
+    description: 'Comprehensive guide covering implementation strategies, performance optimization, and governance for Documentum deployments.',
+    type: 'Guide',
+    category: 'Document Management',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`,
+  },
+  {
+    title: 'DocuSign Integration Whitepaper',
+    description: 'Technical whitepaper on integrating DocuSign with OpenText Documentum for seamless electronic signature workflows.',
+    type: 'Whitepaper',
+    category: 'Integration',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  },
+  {
+    title: 'Content Migration Checklist',
+    description: 'Step-by-step checklist for planning and executing successful content migrations to modern platforms.',
+    type: 'Checklist',
+    category: 'Migration',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>`,
+  },
+  {
+    title: '508 Compliance Implementation Guide',
+    description: 'Guide to implementing accessible document management solutions that meet Section 508 requirements.',
+    type: 'Guide',
+    category: 'Compliance',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
+  },
+  {
+    title: 'Low Code Development Webinar',
+    description: 'Recorded webinar showcasing how OpenText AppWorks enables rapid application development.',
+    type: 'Webinar',
+    category: 'Low Code',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`,
+  },
+  {
+    title: 'ROI Calculator for ECM Modernization',
+    description: 'Interactive calculator to estimate the return on investment for modernizing your enterprise content management.',
+    type: 'Tool',
+    category: 'Business Case',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>`,
+  },
+];
+
+const categories = ['All', 'Document Management', 'Integration', 'Migration', 'Compliance', 'Low Code', 'Business Case'];
+---
+
+<BaseLayout
+  title="Resources | Forefront Technologies"
+  description="Access guides, whitepapers, and tools for enterprise document management. Learn best practices for OpenText Documentum, DocuSign integration, and more."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <Badge variant="primary" class="mb-4">Resources</Badge>
+        <h1 class="text-4xl sm:text-5xl font-bold text-dark-blue font-display mb-6">
+          Knowledge Center
+        </h1>
+        <p class="text-xl text-text-muted">
+          Access guides, whitepapers, and tools to help you make informed decisions
+          about your document management strategy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Grid -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Category Filter -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12">
+        {categories.map((category, index) => (
+          <button
+            class={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              index === 0
+                ? 'bg-primary-blue text-white'
+                : 'bg-light-gray text-text-muted hover:bg-primary-blue/10 hover:text-primary-blue'
+            }`}
+            data-category={category.toLowerCase().replace(' ', '-')}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <!-- Resources Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {resources.map((resource) => (
+          <Card variant="bordered" padding="lg" class="group">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue group-hover:bg-primary-blue group-hover:text-white transition-all flex-shrink-0">
+                <Fragment set:html={resource.icon} />
+              </div>
+              <div>
+                <Badge variant="default" size="sm" class="mb-2">{resource.type}</Badge>
+                <p class="text-xs text-text-muted">{resource.category}</p>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-3 group-hover:text-primary-blue transition-colors">
+              {resource.title}
+            </h3>
+            <p class="text-text-muted text-sm mb-4">
+              {resource.description}
+            </p>
+            <button class="flex items-center gap-2 text-primary-blue font-medium text-sm group-hover:gap-3 transition-all">
+              Download Resource
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </button>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-dark-blue to-primary-blue rounded-3xl p-8 md:p-12 text-white text-center">
+        <h2 class="text-3xl font-bold font-display mb-4">Stay Updated</h2>
+        <p class="text-white/80 mb-8 max-w-2xl mx-auto">
+          Subscribe to our newsletter for the latest insights on document management,
+          industry trends, and product updates.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/50"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 bg-white text-primary-blue rounded-lg font-semibold hover:bg-white/90 transition-colors"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

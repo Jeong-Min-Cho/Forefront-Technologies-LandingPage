@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const migrationTypes = [
+  {
+    title: 'Legacy System Migration',
+    description: 'Migrate content from outdated systems to modern, supported platforms.',
+    examples: ['FileNet to Documentum', 'SharePoint upgrades', 'Custom system migrations'],
+  },
+  {
+    title: 'Cloud Migration',
+    description: 'Move on-premises deployments to cloud or hybrid environments.',
+    examples: ['AWS migrations', 'Azure migrations', 'OpenText Cloud'],
+  },
+  {
+    title: 'Platform Consolidation',
+    description: 'Consolidate multiple content repositories into a unified platform.',
+    examples: ['Multi-system consolidation', 'Repository mergers', 'M&A integrations'],
+  },
+  {
+    title: 'Version Upgrades',
+    description: 'Upgrade to the latest versions of your content management platform.',
+    examples: ['Documentum upgrades', 'AppWorks upgrades', 'Component updates'],
+  },
+];
+
+const phases = [
+  {
+    phase: '1',
+    title: 'Assessment & Planning',
+    tasks: ['Content inventory & analysis', 'Migration scope definition', 'Risk assessment', 'Timeline & resource planning'],
+  },
+  {
+    phase: '2',
+    title: 'Design & Preparation',
+    tasks: ['Target architecture design', 'Data mapping & transformation rules', 'Migration tool configuration', 'Test environment setup'],
+  },
+  {
+    phase: '3',
+    title: 'Migration Execution',
+    tasks: ['Pilot migration', 'Iterative content migration', 'Validation & verification', 'Issue resolution'],
+  },
+  {
+    phase: '4',
+    title: 'Cutover & Support',
+    tasks: ['Final cutover planning', 'Go-live execution', 'Post-migration validation', 'Hypercare support'],
+  },
+];
+---
+
+<BaseLayout
+  title="Migration Services | Forefront Technologies"
+  description="Content migration services for enterprise document management. Seamless migrations from legacy systems, cloud migrations, platform consolidation, and version upgrades."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <Badge variant="default" class="bg-white/20 text-white mb-4">Migration Services</Badge>
+        <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+          Seamless Content Migrations
+        </h1>
+        <p class="text-xl text-white/80 mb-8">
+          Migrate your content to modern platforms with minimal risk and business disruption.
+          Our proven methodology ensures data integrity and successful transitions.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+            Plan Your Migration
+          </Button>
+          <Button href="/resources" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+            Download Migration Guide
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Migration Types -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Migration Types</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          We Handle Every Migration Scenario
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {migrationTypes.map((type) => (
+          <div class="bg-light-gray rounded-2xl p-8">
+            <h3 class="text-xl font-bold text-dark-blue font-display mb-3">
+              {type.title}
+            </h3>
+            <p class="text-text-muted mb-4">
+              {type.description}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {type.examples.map((example) => (
+                <span class="px-3 py-1 bg-white text-text-dark text-sm rounded-full">
+                  {example}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Migration Process -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Our Methodology</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Proven Migration Process
+        </h2>
+        <p class="text-lg text-text-muted">
+          Our four-phase approach ensures successful migrations with minimal risk.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {phases.map((phase) => (
+          <div class="bg-white rounded-2xl p-6">
+            <div class="w-12 h-12 bg-primary-blue rounded-full flex items-center justify-center text-white font-bold text-xl mb-4">
+              {phase.phase}
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-4">
+              {phase.title}
+            </h3>
+            <ul class="space-y-2">
+              {phase.tasks.map((task) => (
+                <li class="flex items-start gap-2 text-sm text-text-muted">
+                  <svg class="w-4 h-4 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  {task}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Benefits -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Benefits</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Why Choose Forefront for Migrations?
+          </h2>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-dark-blue">Data Integrity Guaranteed</h4>
+                <p class="text-text-muted text-sm">Comprehensive validation ensures all content and metadata transfers accurately.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-dark-blue">Minimal Downtime</h4>
+                <p class="text-text-muted text-sm">Incremental migration strategies minimize business disruption.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-dark-blue">Expert Team</h4>
+                <p class="text-text-muted text-sm">Certified professionals with extensive migration experience.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-semibold text-dark-blue">Proven Tools</h4>
+                <p class="text-text-muted text-sm">Industry-leading migration tools and accelerators.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-light-gray rounded-2xl p-8">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6 text-center">
+            Migration Success Metrics
+          </h3>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-primary-blue font-display mb-1">100%</div>
+              <div class="text-sm text-text-muted">Data Integrity</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-primary-blue font-display mb-1">500+</div>
+              <div class="text-sm text-text-muted">Migrations Completed</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-primary-blue font-display mb-1">1B+</div>
+              <div class="text-sm text-text-muted">Documents Migrated</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-primary-blue font-display mb-1">99%</div>
+              <div class="text-sm text-text-muted">On-Time Delivery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/ui/Card.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const products = [
+  {
+    name: 'OpenText Documentum',
+    description: 'Enterprise content management platform for managing the complete lifecycle of documents and digital assets.',
+    category: 'Document Management',
+    href: '/products/opentext-documentum',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+    features: ['Version Control', 'Workflow Automation', 'Records Management', 'Compliance'],
+    badge: 'Enterprise',
+  },
+  {
+    name: 'DocuSign eSignature',
+    description: 'Industry-leading electronic signature solution integrated with your document management system.',
+    category: 'Electronic Signatures',
+    href: '/products/docusign-esignature',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>`,
+    features: ['Documentum Connector', 'Audit Trail', 'Workflow Integration', 'Mobile Signing'],
+    badge: 'Featured',
+  },
+  {
+    name: 'OpenText AppWorks',
+    description: 'Low-code development platform for building custom business applications and automating processes.',
+    category: 'Low Code Platform',
+    href: '/products/opentext-appworks',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+    features: ['Drag & Drop Builder', 'Process Automation', 'Mobile Apps', 'Integration Hub'],
+  },
+  {
+    name: 'OpenText Capture',
+    description: 'Intelligent document capture solution with AI-powered data extraction and classification.',
+    category: 'Enterprise Capture',
+    href: '/products/opentext-capture',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
+    features: ['AI Recognition', 'Multi-Channel Capture', 'Batch Processing', 'Auto Classification'],
+  },
+  {
+    name: 'OpenText Archive Server',
+    description: 'Enterprise archiving solution for long-term storage and compliance management.',
+    category: 'Archiving',
+    href: '/products/opentext-archive',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>`,
+    features: ['Long-term Retention', 'Compliance', 'WORM Storage', 'Legal Hold'],
+  },
+  {
+    name: 'OpenText InfoArchive',
+    description: 'Archive inactive data from legacy applications while maintaining access and compliance.',
+    category: 'Data Archiving',
+    href: '/products/opentext-infoarchive',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>`,
+    features: ['Legacy Decommission', 'Data Access', 'Compliance', 'Cost Reduction'],
+  },
+];
+---
+
+<BaseLayout
+  title="Products | Forefront Technologies"
+  description="Explore enterprise document management products including OpenText Documentum, DocuSign integration, AppWorks low-code platform, and capture solutions."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <Badge variant="default" class="bg-white/20 text-white mb-4">Products</Badge>
+        <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+          Enterprise Solutions for Modern Business
+        </h1>
+        <p class="text-xl text-white/80 mb-8">
+          Discover our comprehensive portfolio of document management, low-code development,
+          and enterprise capture solutions. Powered by industry-leading technology from
+          OpenText and DocuSign.
+        </p>
+        <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+          Request a Demo
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {products.map((product) => (
+          <Card href={product.href} variant="bordered" padding="lg" class="group relative">
+            {product.badge && (
+              <div class="absolute top-4 right-4">
+                <Badge variant="primary" size="sm">{product.badge}</Badge>
+              </div>
+            )}
+
+            <div class="w-14 h-14 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-5 group-hover:bg-primary-blue group-hover:text-white transition-all">
+              <Fragment set:html={product.icon} />
+            </div>
+
+            <Badge variant="default" size="sm" class="mb-3">{product.category}</Badge>
+
+            <h3 class="text-xl font-bold text-dark-blue font-display mb-3 group-hover:text-primary-blue transition-colors">
+              {product.name}
+            </h3>
+
+            <p class="text-text-muted mb-5">
+              {product.description}
+            </p>
+
+            <ul class="space-y-2 mb-5">
+              {product.features.map((feature) => (
+                <li class="flex items-center gap-2 text-sm text-text-dark">
+                  <svg class="w-4 h-4 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex items-center gap-2 text-primary-blue font-medium group-hover:gap-3 transition-all">
+              Learn More
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Integration Partners -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <Badge variant="primary" class="mb-4">Technology Partners</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Powered by Industry Leaders
+        </h2>
+        <p class="text-lg text-text-muted">
+          We partner with the best technology providers to deliver solutions that
+          meet enterprise requirements.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-8">
+        <div class="bg-white px-8 py-4 rounded-xl shadow-sm">
+          <span class="text-xl font-bold text-text-muted">OpenText</span>
+        </div>
+        <div class="bg-white px-8 py-4 rounded-xl shadow-sm">
+          <span class="text-xl font-bold text-text-muted">DocuSign</span>
+        </div>
+        <div class="bg-white px-8 py-4 rounded-xl shadow-sm">
+          <span class="text-xl font-bold text-text-muted">Microsoft</span>
+        </div>
+        <div class="bg-white px-8 py-4 rounded-xl shadow-sm">
+          <span class="text-xl font-bold text-text-muted">AWS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  {
+    title: 'Documentum Connector',
+    description: 'Native integration with OpenText Documentum for seamless document workflows and automatic archiving.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>`,
+  },
+  {
+    title: 'Complete Audit Trail',
+    description: 'Comprehensive tracking of all signature activities with timestamps and IP addresses for compliance.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>`,
+  },
+  {
+    title: 'Mobile Signing',
+    description: 'Sign documents from any device, anywhere, with full mobile support for iOS and Android.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>`,
+  },
+  {
+    title: 'Workflow Automation',
+    description: 'Automated routing and notifications ensure documents move through your approval process efficiently.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
+  },
+  {
+    title: 'Template Management',
+    description: 'Create reusable templates with pre-defined fields and routing for consistent processes.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" /></svg>`,
+  },
+  {
+    title: 'Legal Validity',
+    description: 'Legally binding signatures that meet ESIGN, UETA, and international e-signature standards.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
+  },
+];
+
+const benefits = [
+  { metric: '75%', label: 'Faster Turnaround', description: 'Reduce document completion time' },
+  { metric: '80%', label: 'Cost Savings', description: 'Lower paper and shipping costs' },
+  { metric: '99%', label: 'Completion Rate', description: 'Higher signing completion' },
+  { metric: '100%', label: 'Compliance', description: 'Meet regulatory requirements' },
+];
+---
+
+<BaseLayout
+  title="DocuSign eSignature | Electronic Signatures | Forefront Technologies"
+  description="DocuSign electronic signature solutions integrated with OpenText Documentum. Streamline contract signing workflows with complete audit trails and compliance."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Product</Badge>
+            <Badge variant="default" class="bg-green-500/20 text-green-200">Featured</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            DocuSign eSignature
+          </h1>
+          <p class="text-xl text-white/80 mb-8 leading-relaxed">
+            The world's leading electronic signature solution, integrated with your
+            document management system for seamless digital signing workflows.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Request Demo
+            </Button>
+            <Button href="/resources" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Download Brochure
+            </Button>
+          </div>
+        </div>
+
+        <!-- Mock UI -->
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+            <div class="bg-white rounded-xl p-6 text-text-dark">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-semibold">Contract_Agreement.pdf</span>
+                <Badge variant="primary" size="sm">Ready to Sign</Badge>
+              </div>
+              <div class="border border-dashed border-gray-300 rounded-lg p-8 mb-4 text-center">
+                <div class="w-12 h-12 bg-primary-blue/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <svg class="w-6 h-6 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </div>
+                <p class="text-text-muted text-sm">Click to sign here</p>
+              </div>
+              <div class="flex gap-3">
+                <button class="flex-1 bg-primary-blue text-white py-2 rounded-lg font-medium text-sm">
+                  Sign & Complete
+                </button>
+                <button class="px-4 py-2 border border-gray-200 rounded-lg text-sm">
+                  Decline
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentum Connector Highlight -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-light-gray to-white rounded-3xl p-8 lg:p-12 border border-gray-100">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <Badge variant="primary" class="mb-4">Exclusive Integration</Badge>
+            <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+              DocuSign Documentum Connector
+            </h2>
+            <p class="text-text-muted mb-6 leading-relaxed">
+              Our certified connector bridges DocuSign with OpenText Documentum,
+              enabling end-to-end digital document workflows. Documents are automatically
+              archived back to Documentum after signing, maintaining your audit trail
+              and compliance requirements.
+            </p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-center gap-3 text-text-dark">
+                <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Send documents for signature directly from Documentum
+              </li>
+              <li class="flex items-center gap-3 text-text-dark">
+                <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Automatic archiving of signed documents
+              </li>
+              <li class="flex items-center gap-3 text-text-dark">
+                <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Full certificate of completion storage
+              </li>
+              <li class="flex items-center gap-3 text-text-dark">
+                <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Workflow integration for approval processes
+              </li>
+            </ul>
+            <Button href="/contact">
+              Learn More About the Connector
+            </Button>
+          </div>
+          <div class="flex items-center justify-center gap-8">
+            <div class="text-center">
+              <div class="w-24 h-24 bg-white rounded-2xl shadow-lg flex items-center justify-center mb-3">
+                <span class="text-2xl font-bold text-primary-blue">DocuSign</span>
+              </div>
+            </div>
+            <div class="flex items-center">
+              <svg class="w-8 h-8 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+            </div>
+            <div class="text-center">
+              <div class="w-24 h-24 bg-white rounded-2xl shadow-lg flex items-center justify-center mb-3">
+                <span class="text-xl font-bold text-dark-blue">Documentum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Benefits</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Transform Your Signing Process
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {benefits.map((benefit) => (
+          <div class="bg-white rounded-2xl p-6 text-center">
+            <div class="text-4xl font-bold text-primary-blue font-display mb-2">
+              {benefit.metric}
+            </div>
+            <div class="font-semibold text-dark-blue mb-1">{benefit.label}</div>
+            <div class="text-sm text-text-muted">{benefit.description}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Everything You Need for Digital Signatures
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-2xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={feature.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2">
+              {feature.title}
+            </h3>
+            <p class="text-text-muted text-sm">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const opentextProducts = [
+  {
+    name: 'OpenText Documentum',
+    description: 'Enterprise content management platform for managing the complete document lifecycle.',
+    href: '/products/opentext-documentum',
+  },
+  {
+    name: 'OpenText AppWorks',
+    description: 'Low-code development platform for building custom business applications.',
+    href: '/products/opentext-appworks',
+  },
+  {
+    name: 'OpenText Capture',
+    description: 'Intelligent document capture with AI-powered data extraction.',
+    href: '/products/opentext-capture',
+  },
+  {
+    name: 'OpenText Archive Server',
+    description: 'Enterprise archiving for long-term storage and compliance.',
+    href: '/products/opentext-archive',
+  },
+  {
+    name: 'OpenText InfoArchive',
+    description: 'Application retirement and data archiving solution.',
+    href: '/products/opentext-infoarchive',
+  },
+];
+
+const services = [
+  'Implementation & Deployment',
+  'Custom Development',
+  'System Integration',
+  'Version Upgrades',
+  'Content Migration',
+  'Performance Tuning',
+  'Training & Enablement',
+  '24/7 Technical Support',
+];
+
+const certifications = [
+  'OpenText Certified Professional',
+  'Documentum Architect',
+  'AppWorks Developer',
+  'Capture Specialist',
+];
+---
+
+<BaseLayout
+  title="OpenText Partnership | Forefront Technologies"
+  description="Premier OpenText partner since 2001. Expert services for Documentum, AppWorks, Capture, and Archive Server. Certified professionals and proven implementations."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Partner</Badge>
+            <Badge variant="default" class="bg-green-500/20 text-green-200">Premier</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            OpenText Partnership
+          </h1>
+          <p class="text-xl text-white/80 mb-8">
+            As a Premier OpenText partner since 2001, we bring over two decades of expertise
+            in implementing, integrating, and supporting the complete OpenText portfolio.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Start a Project
+            </Button>
+            <Button href="/products" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              View Products
+            </Button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="text-center mb-6">
+              <div class="text-6xl font-bold font-display mb-2">20+</div>
+              <div class="text-white/70">Years as OpenText Partner</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold mb-1">500+</div>
+                <div class="text-sm text-white/70">Implementations</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold mb-1">50+</div>
+                <div class="text-sm text-white/70">Certified Experts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products We Support -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Products</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          OpenText Products We Support
+        </h2>
+        <p class="text-lg text-text-muted">
+          Comprehensive expertise across the OpenText portfolio.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {opentextProducts.map((product) => (
+          <Card href={product.href} variant="bordered" padding="lg" class="group">
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+              {product.name}
+            </h3>
+            <p class="text-text-muted text-sm mb-4">
+              {product.description}
+            </p>
+            <span class="text-primary-blue font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Learn more
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Services</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            OpenText Services We Provide
+          </h2>
+          <p class="text-text-muted mb-8">
+            From initial implementation to ongoing support, we offer the full spectrum
+            of services for OpenText products.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {services.map((service) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{service}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Our Certifications
+          </h3>
+          <div class="space-y-4">
+            {certifications.map((cert) => (
+              <div class="flex items-center gap-4 p-4 bg-light-gray rounded-xl">
+                <div class="w-10 h-10 bg-primary-blue/10 rounded-full flex items-center justify-center">
+                  <svg class="w-5 h-5 text-primary-blue" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <span class="font-medium text-text-dark">{cert}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

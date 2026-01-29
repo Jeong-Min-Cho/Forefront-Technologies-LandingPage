@@ -1,0 +1,124 @@
+---
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+
+const solutions = [
+  {
+    title: 'Document & Records Management',
+    description: 'Enterprise content management with OpenText Documentum, D2 SmartView, Content Suite, and Application Enhancer.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+    features: ['OpenText Documentum', 'D2 SmartView', 'Content Suite'],
+    href: '/products/opentext-documentum',
+    badge: 'Core Expertise',
+    color: 'primary-blue',
+  },
+  {
+    title: 'Low Code & Case Management',
+    description: 'Build enterprise applications rapidly with Appian and DocuSign CLM low-code platforms.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+    features: ['Appian Platform', 'DocuSign CLM', 'Power Forms'],
+    href: '/products/appian',
+    color: 'accent-blue',
+  },
+  {
+    title: 'Enterprise Capture',
+    description: 'Intelligent document capture with OpenText Captiva and Application Enhancer for automated data extraction.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
+    features: ['Intelligent Capture', 'OCR & Classification', 'Batch Processing'],
+    href: '/products/opentext-capture',
+    color: 'dark-blue',
+  },
+  {
+    title: 'Federal Solutions',
+    description: 'FIPS 140-2, DoD 5015.2 certified and 508 compliant solutions for federal agencies.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>`,
+    features: ['GSA Schedule', 'NASA SEWP', '508 Compliant'],
+    href: '/federal',
+    badge: 'Government',
+    color: 'primary-blue',
+  },
+  {
+    title: 'Professional Services',
+    description: 'Consulting, implementation, training, migration, and support from experts with 15+ years average experience.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>`,
+    features: ['Implementation', 'Migration', 'Training & Support'],
+    href: '/services',
+    color: 'accent-blue',
+  },
+  {
+    title: 'Electronic Signatures & eForms',
+    description: 'DocuSign eSignature, Power Forms, and our certified Documentum Connector for seamless workflows.',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>`,
+    features: ['DocuSign Certified', 'Documentum Connector', 'Mi-Co Mobile'],
+    href: '/products/docusign-esignature',
+    badge: 'Featured',
+    color: 'dark-blue',
+  },
+];
+---
+
+<section id="solutions" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="max-w-2xl mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-dark-blue font-display mb-4">
+        What we do
+      </h2>
+      <p class="text-lg text-text-muted">
+        Original Documentum partner with 25+ years of experience in enterprise content management.
+      </p>
+    </div>
+
+    <!-- Solutions Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {solutions.map((solution, index) => (
+        <Card
+          href={solution.href}
+          variant="bordered"
+          padding="lg"
+          class={`group relative ${index === 0 ? 'md:col-span-2 lg:col-span-1' : ''}`}
+        >
+          {/* Badge */}
+          {solution.badge && (
+            <div class="absolute top-4 right-4">
+              <Badge variant="primary" size="sm">{solution.badge}</Badge>
+            </div>
+          )}
+
+          {/* Icon */}
+          <div class={`w-14 h-14 rounded-xl bg-primary-blue/10 flex items-center justify-center mb-5 text-primary-blue transition-all`}>
+            <Fragment set:html={solution.icon} />
+          </div>
+
+          {/* Content */}
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-3 group-hover:text-primary-blue transition-colors">
+            {solution.title}
+          </h3>
+          <p class="text-text-muted mb-5 leading-relaxed">
+            {solution.description}
+          </p>
+
+          {/* Features */}
+          <ul class="space-y-2 mb-5">
+            {solution.features.map((feature) => (
+              <li class="flex items-center gap-2 text-sm text-text-dark">
+                <svg class="w-4 h-4 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          {/* Learn More Link */}
+          <div class="flex items-center gap-2 text-primary-blue font-medium group-hover:gap-3 transition-all">
+            Learn More
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>

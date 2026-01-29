@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* Custom CSS Variables - Tailwind v4 uses CSS-first config */
+@theme {
+  --color-primary-blue: #1E4D8C;
+  --color-accent-blue: #4A90D9;
+  --color-dark-blue: #0F2A4A;
+  --color-light-gray: #F8FAFC;
+  --color-text-dark: #1E293B;
+  --color-text-muted: #64748B;
+
+  --font-family-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-family-body: 'Inter', system-ui, sans-serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-body);
+  color: var(--color-text-dark);
+  background-color: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+}
+
+/* Utility classes using CSS variables */
+.bg-primary-blue { background-color: var(--color-primary-blue); }
+.bg-accent-blue { background-color: var(--color-accent-blue); }
+.bg-dark-blue { background-color: var(--color-dark-blue); }
+.bg-light-gray { background-color: var(--color-light-gray); }
+
+.text-primary-blue { color: var(--color-primary-blue); }
+.text-accent-blue { color: var(--color-accent-blue); }
+.text-dark-blue { color: var(--color-dark-blue); }
+.text-text-dark { color: var(--color-text-dark); }
+.text-text-muted { color: var(--color-text-muted); }
+
+.border-primary-blue { border-color: var(--color-primary-blue); }
+
+.font-display { font-family: var(--font-family-display); }
+
+/* Hover states */
+.hover\:bg-primary-blue:hover { background-color: var(--color-primary-blue); }
+.hover\:bg-accent-blue:hover { background-color: var(--color-accent-blue); }
+.hover\:text-primary-blue:hover { color: var(--color-primary-blue); }
+.hover\:text-white:hover { color: white; }
+
+/* Focus states */
+.focus\:ring-primary-blue:focus { --tw-ring-color: var(--color-primary-blue); }
+
+/* Group hover states */
+.group:hover .group-hover\:text-primary-blue { color: var(--color-primary-blue); }
+.group:hover .group-hover\:bg-primary-blue { background-color: var(--color-primary-blue); }
+.group:hover .group-hover\:text-white { color: white; }
+
+/* Opacity variants */
+.bg-primary-blue\/10 { background-color: rgb(30 77 140 / 0.1); }
+.bg-primary-blue\/20 { background-color: rgb(30 77 140 / 0.2); }
+.bg-accent-blue\/10 { background-color: rgb(74 144 217 / 0.1); }
+.bg-accent-blue\/20 { background-color: rgb(74 144 217 / 0.2); }
+.bg-accent-blue\/30 { background-color: rgb(74 144 217 / 0.3); }
+.bg-dark-blue\/10 { background-color: rgb(15 42 74 / 0.1); }
+.text-primary-blue\/20 { color: rgb(30 77 140 / 0.2); }
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(30, 77, 140, 0.15);
+}
+
+/* Button animations */
+.btn-primary {
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px -10px rgba(30, 77, 140, 0.4);
+}
+
+/* Scroll reveal animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Stagger delays for children */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* Mega menu styles */
+.mega-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Mobile menu animation */
+.mobile-menu-enter {
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-accent-blue);
+  color: white;
+}
+
+/* Gradient utilities */
+.from-dark-blue { --tw-gradient-from: var(--color-dark-blue); }
+.to-primary-blue { --tw-gradient-to: var(--color-primary-blue); }
+.from-primary-blue { --tw-gradient-from: var(--color-primary-blue); }

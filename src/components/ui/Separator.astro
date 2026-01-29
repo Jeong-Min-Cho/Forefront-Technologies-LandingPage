@@ -1,0 +1,20 @@
+---
+interface Props {
+  orientation?: 'horizontal' | 'vertical';
+  class?: string;
+}
+
+const {
+  orientation = 'horizontal',
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  orientation === 'horizontal'
+    ? 'w-full h-px bg-gray-200'
+    : 'h-full w-px bg-gray-200',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<div class={classes} role="separator"></div>

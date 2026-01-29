@@ -1,0 +1,67 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <!-- Content -->
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-dark-blue font-display mb-6">
+          About us
+        </h2>
+        <div class="space-y-4 text-text-muted leading-relaxed">
+          <p>
+            In 1998, our founder and CEO started Forefront Technologies with a vision of delivering exceptional quality through trust-based relationships and partnerships with the best providers in the industry.
+          </p>
+          <p>
+            Over 25 years later, we remain the Original Documentum Services Partner. Our consultants average 15+ years of business and technology experience, specializing in Enterprise Document, Records, and Case Management solutions.
+          </p>
+          <p>
+            Over fifty percent of our new business comes from existing clients. That's the best testimony to the quality of our work.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <Button href="/about" variant="outline">
+            More about our company
+          </Button>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="bg-white rounded-xl p-8 border border-gray-200">
+        <h3 class="text-lg font-semibold text-dark-blue mb-6">Certifications & Partnerships</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg">
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+              <span class="text-blue-600 font-bold text-sm">OT</span>
+            </div>
+            <div>
+              <div class="font-medium text-text-dark">OpenText Partner</div>
+              <div class="text-sm text-text-muted">Original Documentum Partner Since 1998</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg">
+            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+              <span class="text-purple-600 font-bold text-sm">DS</span>
+            </div>
+            <div>
+              <div class="font-medium text-text-dark">DocuSign Certified Partner</div>
+              <div class="text-sm text-text-muted">Documentum Connector Developer</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+              <span class="text-green-600 font-bold text-sm">508</span>
+            </div>
+            <div>
+              <div class="font-medium text-text-dark">508 Compliant</div>
+              <div class="text-sm text-text-muted">FIPS 140-2 & DoD 5015.2 Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
