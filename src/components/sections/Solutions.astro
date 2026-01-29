@@ -60,7 +60,7 @@ const solutions = [
 <section id="solutions" class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Section Header -->
-    <div class="max-w-2xl mb-16">
+    <div class="max-w-2xl mb-16 animate-on-scroll">
       <h2 class="text-3xl sm:text-4xl font-bold text-dark-blue font-display mb-4">
         What we do
       </h2>
@@ -76,7 +76,8 @@ const solutions = [
           href={solution.href}
           variant="bordered"
           padding="lg"
-          class={`group relative ${index === 0 ? 'md:col-span-2 lg:col-span-1' : ''}`}
+          enhanced={true}
+          class={`group relative animate-on-scroll stagger-${(index % 6) + 1} ${index === 0 ? 'md:col-span-2 lg:col-span-1' : ''}`}
         >
           {/* Badge */}
           {solution.badge && (
@@ -86,7 +87,7 @@ const solutions = [
           )}
 
           {/* Icon */}
-          <div class={`w-14 h-14 rounded-xl bg-primary-blue/10 flex items-center justify-center mb-5 text-primary-blue transition-all`}>
+          <div class={`w-14 h-14 rounded-xl bg-primary-blue/10 flex items-center justify-center mb-5 text-primary-blue icon-bounce`}>
             <Fragment set:html={solution.icon} />
           </div>
 
@@ -111,8 +112,8 @@ const solutions = [
           </ul>
 
           {/* Learn More Link */}
-          <div class="flex items-center gap-2 text-primary-blue font-medium group-hover:gap-3 transition-all">
-            Learn More
+          <div class="flex items-center gap-2 text-primary-blue font-medium group-hover:gap-3 transition-all link-underline">
+            <span>Learn More</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>

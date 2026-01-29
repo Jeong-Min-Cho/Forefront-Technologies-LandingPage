@@ -19,14 +19,14 @@ const {
   fullWidth = false,
 } = Astro.props;
 
-const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed btn-enhanced';
 
 const variants = {
-  primary: 'bg-primary-blue text-white hover:bg-accent-blue focus:ring-primary-blue btn-primary',
-  secondary: 'bg-dark-blue text-white hover:bg-primary-blue focus:ring-dark-blue btn-primary',
-  outline: 'border-2 border-primary-blue text-primary-blue hover:bg-primary-blue hover:text-white focus:ring-primary-blue',
-  'outline-light': 'border-2 border-white text-white hover:bg-white/10 focus:ring-white',
-  white: 'bg-white text-primary-blue hover:bg-white/90 focus:ring-white border border-white',
+  primary: 'bg-primary-blue text-white hover:bg-accent-blue focus:ring-primary-blue btn-primary shadow-md hover:shadow-lg',
+  secondary: 'bg-dark-blue text-white hover:bg-primary-blue focus:ring-dark-blue btn-primary shadow-md hover:shadow-lg',
+  outline: 'border-2 border-primary-blue text-primary-blue hover:bg-primary-blue hover:text-white focus:ring-primary-blue hover:shadow-md',
+  'outline-light': 'border-2 border-white text-white hover:bg-white/10 focus:ring-white hover:shadow-lg',
+  white: 'bg-white text-primary-blue hover:bg-white/90 focus:ring-white border border-white shadow-md hover:shadow-lg',
   ghost: 'text-primary-blue hover:bg-primary-blue/10 focus:ring-primary-blue',
 };
 

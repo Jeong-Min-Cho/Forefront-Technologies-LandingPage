@@ -1,8 +1,9 @@
 ---
 interface Props {
-  variant?: 'default' | 'elevated' | 'bordered' | 'gradient';
+  variant?: 'default' | 'elevated' | 'bordered' | 'gradient' | 'glass' | 'glass-light';
   padding?: 'none' | 'sm' | 'md' | 'lg';
   hover?: boolean;
+  enhanced?: boolean;
   class?: string;
   href?: string;
 }
@@ -11,6 +12,7 @@ const {
   variant = 'default',
   padding = 'md',
   hover = true,
+  enhanced = false,
   class: className = '',
   href,
 } = Astro.props;
@@ -22,6 +24,8 @@ const variants = {
   elevated: 'bg-white shadow-lg',
   bordered: 'bg-white border border-gray-200',
   gradient: 'bg-gradient-to-br from-primary-blue to-dark-blue text-white',
+  glass: 'glass',
+  'glass-light': 'glass-light',
 };
 
 const paddings = {
@@ -31,11 +35,13 @@ const paddings = {
   lg: 'p-8',
 };
 
+const hoverClass = hover ? (enhanced ? 'card-enhanced' : 'card-hover') : '';
+
 const classes = [
   baseStyles,
   variants[variant],
   paddings[padding],
-  hover ? 'card-hover' : '',
+  hoverClass,
   className,
 ].filter(Boolean).join(' ');
 ---
