@@ -1,149 +1,311 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Card from '../components/ui/Card.astro';
+import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
 import CTA from '../components/sections/CTA.astro';
 
-const resources = [
+const companyResources = [
   {
-    title: 'OpenText Documentum Best Practices Guide',
-    description: 'Comprehensive guide covering implementation strategies, performance optimization, and governance for Documentum deployments.',
-    type: 'Guide',
-    category: 'Document Management',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`,
+    title: 'FFT Capabilities Statement',
+    description: 'Overview of Forefront Technologies\' services, certifications, and contract vehicles.',
+    type: 'PDF',
+    href: 'https://irp.cdn-website.com/bf2d6261/files/uploaded/Forefront Capabilities Statement Blue-02-2024-7c68924f.pdf',
+    icon: 'document',
   },
   {
-    title: 'DocuSign Integration Whitepaper',
-    description: 'Technical whitepaper on integrating DocuSign with OpenText Documentum for seamless electronic signature workflows.',
-    type: 'Whitepaper',
-    category: 'Integration',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+    title: 'Accessibility Conformance Report',
+    description: 'Forefront Technologies is 508 Compliant. Download our VPAT documentation.',
+    type: 'PDF',
+    href: 'https://irp.cdn-website.com/bf2d6261/files/uploaded/VPAT%20508.pdf',
+    icon: 'shield',
   },
   {
-    title: 'Content Migration Checklist',
-    description: 'Step-by-step checklist for planning and executing successful content migrations to modern platforms.',
-    type: 'Checklist',
-    category: 'Migration',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>`,
+    title: 'DocuSign Documentum Connector Brochure',
+    description: 'Learn about our cutting-edge connector that seamlessly integrates DocuSign with Documentum.',
+    type: 'PDF',
+    href: 'https://irp.cdn-website.com/bf2d6261/files/uploaded/Official_Brochure_for_DocuSign_-_Documentum_Connector.pdf',
+    icon: 'integration',
   },
   {
-    title: '508 Compliance Implementation Guide',
-    description: 'Guide to implementing accessible document management solutions that meet Section 508 requirements.',
-    type: 'Guide',
-    category: 'Compliance',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
-  },
-  {
-    title: 'Low Code Development Webinar',
-    description: 'Recorded webinar showcasing how OpenText AppWorks enables rapid application development.',
-    type: 'Webinar',
-    category: 'Low Code',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`,
-  },
-  {
-    title: 'ROI Calculator for ECM Modernization',
-    description: 'Interactive calculator to estimate the return on investment for modernizing your enterprise content management.',
-    type: 'Tool',
-    category: 'Business Case',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>`,
+    title: 'EncompaaS & Forefront Joint Brochure',
+    description: 'eDiscovery & Information Governance solutions from EncompaaS and Forefront Technologies.',
+    type: 'PDF',
+    href: 'https://irp.cdn-website.com/bf2d6261/files/uploaded/EncompaaS_and_Forefront_Technologies_Better_Together_Brochure_-_A4_%281%29.pdf',
+    icon: 'partnership',
   },
 ];
 
-const categories = ['All', 'Document Management', 'Integration', 'Migration', 'Compliance', 'Low Code', 'Business Case'];
+const webinars = [
+  {
+    title: 'Full Webinar: Unlocking Efficiency - DocuSign & Documentum Integration',
+    description: 'This 45 minute webinar features experts redefining document workflows within federal agencies. Discover how this integration can revolutionize your document management.',
+    duration: '45 min',
+    type: 'Webinar',
+  },
+  {
+    title: 'Webinar Highlights: DocuSign & Documentum Connector',
+    description: 'A 16 minute highlight reel showcasing the key features of the DocuSign Documentum Connector.',
+    duration: '16 min',
+    type: 'Highlights',
+  },
+  {
+    title: 'Demo Video: DocuSign Documentum Connector',
+    description: 'A quick 7 minute video demonstrating the high-level overview of the DocuSign Documentum Connector.',
+    duration: '7 min',
+    type: 'Demo',
+  },
+];
+
+const contractVehicles = [
+  { name: 'GSA / MAS Contract', description: 'General Services Administration Multiple Award Schedule' },
+  { name: 'Carahsoft', description: 'Government IT solutions provider partnership' },
+  { name: 'NASA SEWP', description: 'Contract Number NNG15SC03B (Group A) and NNG15SC27B (Group D)' },
+  { name: 'ITES-SW 2', description: 'Information Technology Enterprise Solutions-Software 2, Contract No. W52P1J-20-D-0042' },
+  { name: 'NASPO', description: 'National Association of State Procurement Officials Master Agreement' },
+  { name: 'Texas DIR', description: 'Texas Department of Information Resources Contract Vehicles' },
+  { name: 'California CMAS', description: 'California Multiple Award Schedules Contract Vehicle' },
+  { name: 'Oklahoma OMES', description: 'Oklahoma Office of Management and Enterprise Services Contract Vehicle' },
+];
+
+const d2Benefits = [
+  { title: 'Advanced Roadmap', description: 'D2 has extensive development roadmap with continuous enhancements to D2 SmartView.' },
+  { title: 'Ease of Configuration', description: 'User-friendly configuration tool eliminates custom coding, making maintenance easier.' },
+  { title: 'Streamlined Deployment', description: 'Reduces time for testing and validating new document control requirements.' },
+  { title: 'Enhanced Collaboration', description: 'Integration with OpenText Core Share for secure content sharing with external parties.' },
+  { title: 'Modern UX & Mobile', description: 'Personalized experience optimized for mobile with iOS and Android apps.' },
+  { title: 'Built-In Features', description: 'Advanced search, lifecycle management, and PDF processing out-of-the-box.' },
+];
+
+const icons = {
+  document: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  shield: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
+  integration: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
+  partnership: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>`,
+};
 ---
 
 <BaseLayout
-  title="Resources | Forefront Technologies"
-  description="Access guides, whitepapers, and tools for enterprise document management. Learn best practices for OpenText Documentum, DocuSign integration, and more."
+  title="Resource Library | Forefront Technologies"
+  description="Access webinars, white papers, contract vehicles, capability statements, and more from Forefront Technologies."
 >
   <!-- Hero Section -->
-  <section class="py-20 bg-light-gray">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"></div>
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-indigo-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
-        <Badge variant="primary" class="mb-4">Resources</Badge>
-        <h1 class="text-4xl sm:text-5xl font-bold text-dark-blue font-display mb-6">
-          Knowledge Center
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-indigo-500/20 border border-blue-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-blue-300">Knowledge Center</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Resource
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-blue-400">Library</span>
         </h1>
-        <p class="text-xl text-text-muted">
-          Access guides, whitepapers, and tools to help you make informed decisions
-          about your document management strategy.
+
+        <p class="text-xl text-slate-300 leading-relaxed">
+          Check out our webinars, white papers, contract vehicles, capability statement, and more below!
         </p>
       </div>
     </div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
   </section>
 
-  <!-- Resources Grid -->
+  <!-- Company Resources -->
   <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Category Filter -->
-      <div class="flex flex-wrap justify-center gap-2 mb-12">
-        {categories.map((category, index) => (
-          <button
-            class={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-              index === 0
-                ? 'bg-primary-blue text-white'
-                : 'bg-light-gray text-text-muted hover:bg-primary-blue/10 hover:text-primary-blue'
-            }`}
-            data-category={category.toLowerCase().replace(' ', '-')}
-          >
-            {category}
-          </button>
-        ))}
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Downloads</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">Company Resources</h2>
+        <p class="text-lg text-text-muted">
+          Download brochures, capability statements, and compliance documentation.
+        </p>
       </div>
 
-      <!-- Resources Grid -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {resources.map((resource) => (
-          <Card variant="bordered" padding="lg" class="group">
-            <div class="flex items-start gap-4 mb-4">
-              <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue group-hover:bg-primary-blue group-hover:text-white transition-all flex-shrink-0">
-                <Fragment set:html={resource.icon} />
+      <div class="grid md:grid-cols-2 gap-6">
+        {companyResources.map((resource) => (
+          <a
+            href={resource.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-light-gray rounded-2xl p-6 border border-transparent hover:border-primary-blue/20 hover:shadow-lg transition-all"
+          >
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue group-hover:bg-primary-blue group-hover:text-white transition-all flex-shrink-0">
+                <Fragment set:html={icons[resource.icon]} />
               </div>
-              <div>
-                <Badge variant="default" size="sm" class="mb-2">{resource.type}</Badge>
-                <p class="text-xs text-text-muted">{resource.category}</p>
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2 py-0.5 bg-primary-blue/10 text-primary-blue text-xs font-medium rounded">{resource.type}</span>
+                </div>
+                <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+                  {resource.title}
+                </h3>
+                <p class="text-text-muted text-sm mb-3">{resource.description}</p>
+                <span class="inline-flex items-center gap-2 text-primary-blue font-medium text-sm">
+                  Download
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </span>
               </div>
             </div>
-            <h3 class="text-lg font-bold text-dark-blue font-display mb-3 group-hover:text-primary-blue transition-colors">
-              {resource.title}
-            </h3>
-            <p class="text-text-muted text-sm mb-4">
-              {resource.description}
-            </p>
-            <button class="flex items-center gap-2 text-primary-blue font-medium text-sm group-hover:gap-3 transition-all">
-              Download Resource
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </button>
-          </Card>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Newsletter Section -->
+  <!-- Demo Videos & Webinars -->
   <section class="py-20 bg-light-gray">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-gradient-to-br from-dark-blue to-primary-blue rounded-3xl p-8 md:p-12 text-white text-center">
-        <h2 class="text-3xl font-bold font-display mb-4">Stay Updated</h2>
-        <p class="text-white/80 mb-8 max-w-2xl mx-auto">
-          Subscribe to our newsletter for the latest insights on document management,
-          industry trends, and product updates.
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Video Content</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">Demo Videos & Webinars</h2>
+        <p class="text-lg text-text-muted">
+          Watch our product demos and recorded webinars.
         </p>
-        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-          <input
-            type="email"
-            placeholder="Enter your email"
-            class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/50"
-          />
-          <button
-            type="submit"
-            class="px-6 py-3 bg-white text-primary-blue rounded-lg font-semibold hover:bg-white/90 transition-colors"
-          >
-            Subscribe
-          </button>
-        </form>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {webinars.map((webinar) => (
+          <div class="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-all">
+            <div class="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 relative flex items-center justify-center">
+              <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-primary-blue group-hover:scale-110 transition-all cursor-pointer">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+              <div class="absolute top-3 right-3 px-2 py-1 bg-black/50 backdrop-blur-sm rounded text-white text-xs font-medium">
+                {webinar.duration}
+              </div>
+              <div class="absolute top-3 left-3 px-2 py-1 bg-primary-blue rounded text-white text-xs font-medium">
+                {webinar.type}
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+                {webinar.title}
+              </h3>
+              <p class="text-text-muted text-sm">{webinar.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Upgrade to D2 SmartView -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Upgrade Guide</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Upgrade Webtop to D2 SmartView
+          </h2>
+          <p class="text-lg text-text-muted mb-8">
+            D2 Smart View is the advanced interface for accessing and managing content stored on a Documentum server.
+            Here are the top reasons to upgrade from Webtop to D2 Smart View:
+          </p>
+          <Button href="/contact" variant="primary">
+            Learn More About D2 SmartView
+          </Button>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {d2Benefits.map((benefit) => (
+            <div class="bg-light-gray rounded-xl p-5">
+              <h4 class="font-bold text-dark-blue font-display mb-2">{benefit.title}</h4>
+              <p class="text-text-muted text-sm">{benefit.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contract Vehicles -->
+  <section class="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4 bg-white/10 text-white border-white/20">Contract Vehicles</Badge>
+        <h2 class="text-3xl font-bold text-white font-display mb-4">
+          Forefront Technologies Contract Vehicles
+        </h2>
+        <p class="text-lg text-slate-300">
+          We offer multiple procurement options to meet your organization's requirements.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {contractVehicles.map((vehicle) => (
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 hover:bg-white/10 transition-colors">
+            <h4 class="font-bold text-white font-display mb-2">{vehicle.name}</h4>
+            <p class="text-slate-400 text-sm">{vehicle.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <p class="text-slate-300 mb-6">
+          Need help with procurement? Our team can guide you through the process.
+        </p>
+        <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90">
+          Contact Sales
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 508 Compliance Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 md:p-12 border border-emerald-100">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium mb-4">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              508 Compliant
+            </div>
+            <h3 class="text-2xl font-bold text-dark-blue font-display mb-4">
+              Accessibility Conformance Report
+            </h3>
+            <p class="text-text-muted mb-6">
+              In 1998 the US Congress amended the Rehabilitation Act to require Federal agencies to make their electronic
+              and information technology accessible to people with disabilities. Section 508 was enacted to eliminate
+              barriers in information technology and make available new opportunities for people with disabilities.
+            </p>
+            <p class="text-text-muted mb-6">
+              <strong class="text-dark-blue">Forefront Technologies is 508 Compliant.</strong>
+            </p>
+            <a
+              href="https://irp.cdn-website.com/bf2d6261/files/uploaded/VPAT%20508.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors"
+            >
+              Download Our 508 VPAT
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </a>
+          </div>
+          <div class="flex justify-center">
+            <div class="w-48 h-48 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-3xl flex items-center justify-center">
+              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
