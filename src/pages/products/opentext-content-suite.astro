@@ -1,0 +1,310 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  {
+    title: 'Cloud-Native Architecture',
+    description: 'Purpose-built for the cloud with containerized microservices that enable rapid deployment and seamless scaling.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>`,
+  },
+  {
+    title: 'Complete Lifecycle Management',
+    description: 'Manage content from capture to archiving and disposition with automated policies and retention schedules.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
+  },
+  {
+    title: 'Modern User Experience',
+    description: 'Intuitive web-based interface designed for productivity with drag-and-drop, preview, and collaboration features.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
+  },
+  {
+    title: 'Advanced Search & Discovery',
+    description: 'AI-powered search capabilities with faceted navigation, full-text search, and intelligent recommendations.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>`,
+  },
+  {
+    title: 'Records Management',
+    description: 'Comprehensive records management with DoD 5015.2 certification for regulatory compliance.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  },
+  {
+    title: 'Enterprise Integrations',
+    description: 'Seamless integration with Microsoft 365, SAP, Salesforce, and other enterprise applications.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" /></svg>`,
+  },
+];
+
+const capabilities = [
+  'Document Management',
+  'Records Management',
+  'Workflow Automation',
+  'Content Analytics',
+  'Mobile Access',
+  'Collaboration Tools',
+  'Version Control',
+  'Audit Trails',
+  'Security & Permissions',
+  'API & Integrations',
+];
+
+const services = [
+  { name: 'Implementation', description: 'Full deployment from design to production' },
+  { name: 'Migration', description: 'Content migration from legacy systems' },
+  { name: 'Configuration', description: 'Custom workflows and business rules' },
+  { name: 'Integration', description: 'Connect with your enterprise applications' },
+  { name: 'Training', description: 'End-user and administrator training' },
+  { name: 'Support', description: 'Ongoing technical support and maintenance' },
+];
+---
+
+<BaseLayout
+  title="OpenText Content Suite | Forefront Technologies"
+  description="OpenText Content Suite Platform - cloud-native ECM for complete lifecycle management. Expert implementation and support services."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-emerald-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-teal-500/20 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-gradient-to-r from-green-500/10 to-cyan-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <!-- Partner badge with glow effect -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-emerald-300">Cloud-Native Platform</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+            OpenText
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400">Content Suite</span>
+          </h1>
+
+          <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+            A cloud-native enterprise content management platform that manages the complete
+            information lifecycle from capture to archiving. Purpose-built for modern organizations.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+              Connect with an Expert
+            </Button>
+            <Button href="/services/opentext-content-suite" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Content Suite Services
+            </Button>
+          </div>
+
+          <!-- Floating stats -->
+          <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+            <div>
+              <div class="text-3xl font-bold text-white">100%</div>
+              <div class="text-sm text-slate-400">Cloud-Native</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">24+</div>
+              <div class="text-sm text-slate-400">Years Experience</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">DoD</div>
+              <div class="text-sm text-slate-400">5015.2 Certified</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <!-- Decorative glow behind card -->
+          <div class="absolute -inset-4 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-3xl blur-2xl"></div>
+
+          <div class="relative bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10">
+            <!-- Stats grid -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">SaaS</div>
+                <div class="text-sm text-slate-400">Deployment</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">API</div>
+                <div class="text-sm text-slate-400">First Design</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">AI</div>
+                <div class="text-sm text-slate-400">Powered Search</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">∞</div>
+                <div class="text-sm text-slate-400">Scalability</div>
+              </div>
+            </div>
+
+            <!-- Features list -->
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Complete Lifecycle Management</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Modern User Experience</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Enterprise Integrations</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Modern Content Services
+        </h2>
+        <p class="text-lg text-text-muted">
+          Content Suite Platform delivers the capabilities your organization needs
+          for effective content management in the cloud era.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={feature.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-3">
+              {feature.title}
+            </h3>
+            <p class="text-text-muted text-sm">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Capabilities -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Platform</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Enterprise-Grade Capabilities
+          </h2>
+          <p class="text-text-muted mb-8">
+            Content Suite Platform provides everything you need to manage content
+            at scale while maintaining security, compliance, and governance
+            across your organization.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {capabilities.map((capability) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{capability}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Our Content Suite Services
+          </h3>
+          <div class="space-y-4">
+            {services.map((service) => (
+              <div class="flex items-start gap-4 p-4 bg-light-gray rounded-xl">
+                <div class="w-10 h-10 bg-primary-blue/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-primary-blue" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-dark-blue">{service.name}</h4>
+                  <p class="text-text-muted text-sm">{service.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <Badge variant="primary" class="mb-4">Related Solutions</Badge>
+        <h2 class="text-2xl font-bold text-dark-blue font-display">
+          Extend Your Content Suite Investment
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <Card href="/products/opentext-xecm" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            OpenText xECM
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Extend content services to SAP, Salesforce, and Microsoft applications.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/products/opentext-intelligent-capture" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            Intelligent Capture
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            AI-powered document capture and classification for Content Suite.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/services/migration-services" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            Migration Services
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Migrate to Content Suite from legacy systems with our expert team.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

@@ -56,27 +56,66 @@ const phases = [
   description="Content migration services for enterprise document management. Seamless migrations from legacy systems, cloud migrations, platform consolidation, and version upgrades."
 >
   <!-- Hero Section -->
-  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-rose-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-pink-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <Badge variant="default" class="bg-white/20 text-white mb-4">Migration Services</Badge>
-        <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
-          Seamless Content Migrations
+        <!-- Migration badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-rose-500/20 to-pink-500/20 border border-rose-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-rose-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-rose-300">Migration Services</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Seamless Content
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-300 to-rose-400">Migrations</span>
         </h1>
-        <p class="text-xl text-white/80 mb-8">
+
+        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
           Migrate your content to modern platforms with minimal risk and business disruption.
           Our proven methodology ensures data integrity and successful transitions.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
             Plan Your Migration
           </Button>
           <Button href="/resources" variant="outline" class="border-white/30 text-white hover:bg-white/10">
             Download Migration Guide
           </Button>
         </div>
+
+        <!-- Floating stats -->
+        <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+          <div>
+            <div class="text-3xl font-bold text-white">500+</div>
+            <div class="text-sm text-slate-400">Migrations</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">1B+</div>
+            <div class="text-sm text-slate-400">Documents</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">100%</div>
+            <div class="text-sm text-slate-400">Data Integrity</div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-rose-500/50 to-transparent"></div>
   </section>
 
   <!-- Migration Types -->

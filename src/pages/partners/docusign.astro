@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const docusignProducts = [
+  {
+    name: 'DocuSign eSignature',
+    description: 'Handle the most demanding customer requirements with an experience simple enough for anyone to adopt. Get remote work done faster with sales contracts, offer letters, account openings, and invoices.',
+    href: '/products/docusign-esignature',
+  },
+  {
+    name: 'DocuSign CLM',
+    description: 'Contract Lifecycle Management software to get organized, automate contract busywork, customize agreements with a click, and collaborate across teams with ease.',
+    href: '/products/docusign-clm',
+  },
+  {
+    name: 'DocuSign Documentum Connector',
+    description: 'Seamlessly integrate DocuSign with OpenText Documentum to streamline document management processes and enhance efficiency and productivity.',
+    href: '/products/docusign-connector',
+  },
+  {
+    name: 'DocuSign Power Forms',
+    description: 'Create self-service signing experiences with web forms that anyone can fill out and sign without requiring a DocuSign account.',
+    href: '/products/docusign-powerforms',
+  },
+];
+
+const services = [
+  'eSignature Implementation',
+  'CLM Configuration',
+  'Documentum Integration',
+  'Workflow Automation',
+  'API Development',
+  'User Training',
+  'Custom Templates',
+  'Ongoing Support',
+];
+
+const benefits = [
+  {
+    title: 'Faster Agreements',
+    description: 'Reduce agreement turnaround time from days to minutes with digital signatures.',
+    stat: '80%',
+    statLabel: 'Faster Processing',
+  },
+  {
+    title: 'Cost Savings',
+    description: 'Eliminate paper, printing, shipping, and storage costs while reducing errors.',
+    stat: '$36',
+    statLabel: 'Saved per Document',
+  },
+  {
+    title: 'Better Experience',
+    description: 'Provide signers with a simple, intuitive experience on any device.',
+    stat: '98%',
+    statLabel: 'Completion Rate',
+  },
+];
+---
+
+<BaseLayout
+  title="DocuSign Partnership | Forefront Technologies"
+  description="Certified DocuSign partner delivering electronic signature solutions, CLM, and custom Documentum integrations for streamlined document management."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Partner</Badge>
+            <Badge variant="default" class="bg-green-500/20 text-green-200">Certified</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            DocuSign Partnership
+          </h1>
+          <p class="text-xl text-white/80 mb-8">
+            As a certified DocuSign partner, we deliver electronic signature solutions that
+            streamline document management and enhance workflow efficiency for enterprises of all sizes.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Get Started
+            </Button>
+            <Button href="/products/docusign-esignature" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              View Products
+            </Button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-center justify-center mb-6">
+              <img src="/logos/docusign.webp" alt="DocuSign" class="h-16 w-auto" />
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+              {benefits.map((benefit) => (
+                <div class="text-center">
+                  <div class="text-2xl font-bold mb-1">{benefit.stat}</div>
+                  <div class="text-xs text-white/70">{benefit.statLabel}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products We Offer -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Products</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          DocuSign Solutions We Deliver
+        </h2>
+        <p class="text-lg text-text-muted">
+          From simple eSignature to complete contract lifecycle management.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {docusignProducts.map((product) => (
+          <Card href={product.href} variant="bordered" padding="lg" class="group">
+            <h3 class="text-xl font-bold text-dark-blue font-display mb-3 group-hover:text-primary-blue transition-colors">
+              {product.name}
+            </h3>
+            <p class="text-text-muted mb-4">
+              {product.description}
+            </p>
+            <span class="text-primary-blue font-medium text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              Learn more
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Benefits -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <Badge variant="primary" class="mb-4">Services</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Our DocuSign Services
+          </h2>
+          <p class="text-text-muted mb-8">
+            We provide end-to-end DocuSign implementation and support services to help you
+            maximize your investment in electronic signature technology.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {services.map((service) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{service}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          {benefits.map((benefit) => (
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="text-3xl font-bold text-primary-blue">{benefit.stat}</div>
+                <div>
+                  <h3 class="font-bold text-dark-blue mb-1">{benefit.title}</h3>
+                  <p class="text-text-muted text-sm">{benefit.description}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentum Integration Highlight -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-primary-blue to-dark-blue rounded-2xl p-8 lg:p-12 text-white">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <Badge variant="default" class="bg-white/20 text-white mb-4">Featured Integration</Badge>
+            <h2 class="text-3xl font-bold font-display mb-4">
+              DocuSign + Documentum Connector
+            </h2>
+            <p class="text-white/80 mb-6">
+              Our custom connector seamlessly integrates DocuSign with OpenText Documentum,
+              allowing you to send documents for signature directly from your ECM and
+              automatically store signed documents back into Documentum with full audit trails.
+            </p>
+            <Button href="/products/docusign-connector" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Learn About the Connector
+            </Button>
+          </div>
+          <div class="flex items-center justify-center gap-8">
+            <div class="bg-white rounded-lg px-3 py-2">
+              <img src="/logos/docusign.webp" alt="DocuSign" class="h-8 w-auto" />
+            </div>
+            <svg class="w-8 h-8 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+            <div class="bg-white rounded-lg px-3 py-2">
+              <img src="/logos/opentext.webp" alt="OpenText Documentum" class="h-8 w-auto" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

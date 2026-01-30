@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  {
+    name: 'Mobile Data Capture',
+    description: 'Easy-to-use software for enterprise-strength mobile data capture, management, and analysis using Windows, iOS, and Android devices.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>`,
+  },
+  {
+    name: 'Forms Automation',
+    description: 'Replace paper forms with digital forms that include validation, calculations, and conditional logic for accurate data collection.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  },
+  {
+    name: 'Offline Capability',
+    description: 'Collect data in the field without connectivity and automatically sync when back online—no lost data.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-9.238m7.824 2.167a1 1 0 111.414 1.414m-1.414-1.414L3 3m8.293 8.293l1.414 1.414" /></svg>`,
+  },
+  {
+    name: 'Enterprise Integration',
+    description: 'Integrate collected data directly into back-office enterprise systems, databases, and ECM platforms.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" /></svg>`,
+  },
+];
+
+const industries = [
+  { name: 'Energy & Utilities', description: 'Field inspections, meter reading, safety audits' },
+  { name: 'Government', description: 'Regulatory inspections, permit processing, surveys' },
+  { name: 'Manufacturing', description: 'Quality control, inventory, maintenance logs' },
+  { name: 'Life Sciences', description: 'Clinical trials, lab data, compliance reporting' },
+  { name: 'Construction', description: 'Site inspections, progress tracking, safety checks' },
+  { name: 'Healthcare', description: 'Patient intake, assessments, mobile charting' },
+];
+
+const services = [
+  'Solution Assessment',
+  'Platform Implementation',
+  'Form Design & Development',
+  'System Integration',
+  'Data Migration',
+  'User Training',
+  'Custom Development',
+  'Ongoing Support',
+];
+---
+
+<BaseLayout
+  title="Mi-Corporation Partnership | Forefront Technologies"
+  description="Market-leader for mobile information solutions. Enable field workers to capture data electronically and integrate into enterprise systems."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Partner</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            Mi-Corporation Partnership
+          </h1>
+          <p class="text-xl text-white/80 mb-8">
+            Market-leader for mobile information solutions for mission-critical processes.
+            Enable field workers to capture data electronically and integrate into back-office
+            enterprise systems.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Get Started
+            </Button>
+            <Button href="/services" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Our Services
+            </Button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-center justify-center mb-6">
+              <img src="/logos/new-mi-co-logo-1920w.webp" alt="Mi-Corporation" class="h-16 w-auto" />
+            </div>
+            <div class="text-center">
+              <div class="text-lg font-medium mb-2">Mobile Impact Platform</div>
+              <div class="text-white/70">Field Data Capture Made Simple</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Mobile Impact Platform
+        </h2>
+        <p class="text-lg text-text-muted">
+          Enhance field worker productivity with solutions that improve efficiency and data capture.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={feature.icon} />
+            </div>
+            <h3 class="text-xl font-bold text-dark-blue font-display mb-3">
+              {feature.name}
+            </h3>
+            <p class="text-text-muted">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Industries</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Industries We Serve
+        </h2>
+        <p class="text-lg text-text-muted">
+          Mi-Corporation's mobile solutions serve workers across many industries.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {industries.map((industry) => (
+          <div class="bg-white rounded-xl p-6">
+            <h3 class="font-bold text-dark-blue mb-2">{industry.name}</h3>
+            <p class="text-text-muted text-sm">{industry.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Services</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Our Mi-Corporation Services
+          </h2>
+          <p class="text-text-muted mb-8">
+            We provide complete Mi-Corporation implementation services from assessment
+            through deployment and ongoing support.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {services.map((service) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{service}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-primary-blue to-dark-blue rounded-2xl p-8 text-white">
+          <h3 class="text-2xl font-bold font-display mb-4">
+            Go Paperless in the Field
+          </h3>
+          <p class="text-white/80 mb-6">
+            Eliminate paper forms, reduce data entry errors, and get real-time visibility
+            into field operations with mobile data capture.
+          </p>
+          <ul class="space-y-3 mb-6">
+            <li class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>Eliminate paper costs</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>Reduce data entry errors</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>Real-time data visibility</span>
+            </li>
+          </ul>
+          <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+            Learn More
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

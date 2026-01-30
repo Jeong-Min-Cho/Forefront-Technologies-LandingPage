@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const solutions = [
+  {
+    title: 'Audit & Compliance',
+    description: 'Automate compliance workflows, maintain audit trails, and ensure regulatory adherence with comprehensive document controls.',
+    href: '/solutions/audit-and-compliance',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
+  },
+  {
+    title: 'Policy & Procedures',
+    description: 'Manage controlled documents with version control, approval workflows, and automated distribution tracking.',
+    href: '/solutions/policy-and-procedures',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  },
+  {
+    title: 'Records Management',
+    description: 'Implement retention schedules, legal holds, and disposition workflows for complete records lifecycle management.',
+    href: '/solutions/records-management',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>`,
+  },
+  {
+    title: 'Human Resources',
+    description: 'Digitize employee files, automate onboarding, and secure sensitive HR documents with role-based access.',
+    href: '/solutions/human-resources',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+  },
+  {
+    title: 'Engineering Documents',
+    description: 'Manage CAD files, technical drawings, and engineering specifications with revision control and markup tools.',
+    href: '/solutions/engineering-documents',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+  },
+  {
+    title: 'Document Archiving',
+    description: 'Long-term preservation with format migration, search capabilities, and cost-effective storage tiering.',
+    href: '/solutions/document-archiving',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>`,
+  },
+  {
+    title: 'Accounts Payable',
+    description: 'Automate invoice processing with capture, validation, approval routing, and ERP integration.',
+    href: '/solutions/accounts-payable',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+  },
+  {
+    title: 'Contract & Lease Management',
+    description: 'Track contracts, manage renewals, ensure compliance with terms, and automate lease accounting.',
+    href: '/solutions/contract-management',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>`,
+  },
+];
+
+const industries = [
+  'Financial Services',
+  'Healthcare',
+  'Manufacturing',
+  'Government',
+  'Energy & Utilities',
+  'Legal',
+];
+---
+
+<BaseLayout
+  title="Solutions | Forefront Technologies"
+  description="Industry-specific content management solutions for compliance, HR, engineering, finance, and more. Solve your document challenges with proven ECM expertise."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-indigo-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-purple-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <!-- Solutions badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500/20 to-purple-500/20 border border-indigo-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-indigo-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-indigo-300">Business Solutions</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Solutions for Every
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-indigo-400">Business Challenge</span>
+        </h1>
+
+        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+          From compliance automation to accounts payable, we deliver proven solutions
+          that transform how organizations manage their critical business content.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+            Discuss Your Needs
+          </Button>
+          <Button href="/services" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+            Our Services
+          </Button>
+        </div>
+
+        <!-- Industry badges -->
+        <div class="flex flex-wrap gap-2 pt-6 border-t border-white/10">
+          {industries.map((industry) => (
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-slate-400">
+              {industry}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Solutions Grid -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Our Solutions</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Solve Your Document Challenges
+        </h2>
+        <p class="text-lg text-text-muted">
+          Purpose-built solutions leveraging our ECM expertise and partner technologies.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {solutions.map((solution) => (
+          <Card href={solution.href} variant="bordered" padding="md" class="group">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4 group-hover:bg-primary-blue group-hover:text-white transition-colors">
+              <Fragment set:html={solution.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+              {solution.title}
+            </h3>
+            <p class="text-text-muted text-sm mb-4">
+              {solution.description}
+            </p>
+            <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why FFT Solutions -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Why Choose Us</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Solutions Built on Experience
+          </h2>
+          <p class="text-text-muted mb-8">
+            With over 24 years delivering content management solutions, we understand
+            the real-world challenges organizations face. Our solutions combine
+            deep platform expertise with practical business knowledge.
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <div>
+                <strong class="text-dark-blue">Proven Methodologies</strong>
+                <p class="text-text-muted text-sm">Refined through hundreds of successful implementations</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <div>
+                <strong class="text-dark-blue">Platform Agnostic</strong>
+                <p class="text-text-muted text-sm">Solutions on OpenText, DocuSign, Appian, and more</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <div>
+                <strong class="text-dark-blue">End-to-End Support</strong>
+                <p class="text-text-muted text-sm">From strategy through implementation and ongoing support</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Technologies We Leverage
+          </h3>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="/products/opentext-documentum" class="p-4 bg-light-gray rounded-xl text-center hover:bg-primary-blue/10 transition-colors">
+              <span class="text-sm font-medium text-dark-blue">Documentum</span>
+            </a>
+            <a href="/products/opentext-content-suite" class="p-4 bg-light-gray rounded-xl text-center hover:bg-primary-blue/10 transition-colors">
+              <span class="text-sm font-medium text-dark-blue">Content Suite</span>
+            </a>
+            <a href="/products/appian" class="p-4 bg-light-gray rounded-xl text-center hover:bg-primary-blue/10 transition-colors">
+              <span class="text-sm font-medium text-dark-blue">Appian</span>
+            </a>
+            <a href="/products/docusign-esignature" class="p-4 bg-light-gray rounded-xl text-center hover:bg-primary-blue/10 transition-colors">
+              <span class="text-sm font-medium text-dark-blue">DocuSign</span>
+            </a>
+            <a href="/products/opentext-intelligent-capture" class="p-4 bg-light-gray rounded-xl text-center hover:bg-primary-blue/10 transition-colors">
+              <span class="text-sm font-medium text-dark-blue">Intelligent Capture</span>
+            </a>
+            <a href="/products/encompaas" class="p-4 bg-light-gray rounded-xl text-center hover:bg-primary-blue/10 transition-colors">
+              <span class="text-sm font-medium text-dark-blue">EncomPaaS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

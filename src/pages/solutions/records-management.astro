@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  { title: 'Retention Schedules', description: 'Define and apply retention policies based on record type and regulations.' },
+  { title: 'Legal Hold Management', description: 'Place and manage litigation holds on relevant records.' },
+  { title: 'Disposition Workflows', description: 'Automated review and approval for record destruction.' },
+  { title: 'Classification Rules', description: 'Auto-classify records based on content and metadata.' },
+  { title: 'Audit Reporting', description: 'Complete audit trails and compliance reporting.' },
+  { title: 'Physical Records', description: 'Track physical records alongside digital content.' },
+];
+
+const standards = ['DoD 5015.2', 'ISO 15489', 'MoReq2010', 'NARA', 'State Archives'];
+---
+
+<BaseLayout
+  title="Records Management Solutions | Forefront Technologies"
+  description="Implement retention schedules, legal holds, and disposition workflows for complete records lifecycle management."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-amber-950 to-slate-900"></div>
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-amber-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-orange-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-amber-300">Records Solution</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Records
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-300 to-amber-400">Management</span>
+        </h1>
+
+        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+          Implement retention schedules, legal holds, and disposition workflows
+          for complete records lifecycle management and regulatory compliance.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+            Get Started
+          </Button>
+          <Button href="/solutions" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+            All Solutions
+          </Button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-6 border-t border-white/10">
+          {standards.map((item) => (
+            <span class="px-3 py-1 bg-white/10 border border-white/20 rounded-full text-sm text-white">{item}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Capabilities</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">Complete Records Lifecycle</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2">{feature.title}</h3>
+            <p class="text-text-muted text-sm">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

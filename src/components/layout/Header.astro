@@ -12,6 +12,16 @@ const navigation = {
       { name: 'All Products', href: '/products', description: 'View our complete product portfolio' },
     ]
   },
+  solutions: {
+    label: 'Solutions',
+    items: [
+      { name: 'Audit & Compliance', href: '/solutions/audit-and-compliance', description: 'Automated compliance workflows' },
+      { name: 'Accounts Payable', href: '/solutions/accounts-payable', description: 'Invoice processing automation' },
+      { name: 'Records Management', href: '/solutions/records-management', description: 'Complete records lifecycle' },
+      { name: 'Human Resources', href: '/solutions/human-resources', description: 'HR document management' },
+      { name: 'All Solutions', href: '/solutions', description: 'Explore all business solutions' },
+    ]
+  },
   services: {
     label: 'Services',
     items: [
@@ -36,7 +46,6 @@ const navigation = {
 const directLinks = [
   { name: 'Resources', href: '/resources' },
   { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' },
 ];
 ---
 
@@ -94,14 +103,17 @@ const directLinks = [
       </nav>
 
       <!-- CTA Button -->
-      <div class="hidden lg:flex items-center gap-4">
+      <div class="hidden lg:flex items-center gap-3">
         <a
           href="https://support.fftechnologies.com"
-          class="text-text-muted hover:text-primary-blue font-medium transition-colors"
+          class="p-2 text-text-muted hover:text-primary-blue hover:bg-light-gray rounded-lg transition-colors"
           target="_blank"
           rel="noopener noreferrer"
+          title="Customer Portal"
         >
-          Customer Portal
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
         </a>
         <a
           href="/contact"

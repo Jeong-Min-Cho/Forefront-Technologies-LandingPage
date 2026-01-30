@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const integrations = [
+  {
+    title: 'SAP Integration',
+    description: 'Extend SAP with content services. Link documents directly to SAP transactions, manage engineering documents, and automate invoice processing.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>`,
+  },
+  {
+    title: 'Salesforce Integration',
+    description: 'Access and manage content directly from Salesforce. Attach documents to accounts, opportunities, and cases without leaving Salesforce.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>`,
+  },
+  {
+    title: 'Microsoft 365 Integration',
+    description: 'Seamlessly work with SharePoint, Teams, and Outlook. Manage enterprise content with familiar Microsoft tools.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  },
+  {
+    title: 'SuccessFactors Integration',
+    description: 'Streamline HR document management. Employee files, contracts, and HR records seamlessly connected to SuccessFactors.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+  },
+];
+
+const benefits = [
+  'Single Source of Truth',
+  'Reduced Data Entry',
+  'Improved Compliance',
+  'Enhanced Productivity',
+  'Lower TCO',
+  'Faster Processes',
+  'Better Collaboration',
+  'Audit Trail',
+];
+
+const useCases = [
+  { title: 'Invoice Processing', description: 'Automate AP workflows with SAP integration' },
+  { title: 'Contract Management', description: 'Manage contracts linked to Salesforce accounts' },
+  { title: 'Employee Onboarding', description: 'HR documents connected to SuccessFactors' },
+  { title: 'Engineering Documents', description: 'Technical docs linked to SAP PLM' },
+  { title: 'Customer Correspondence', description: 'Letters and emails attached to CRM records' },
+  { title: 'Quality Management', description: 'QMS documents integrated with ERP' },
+];
+---
+
+<BaseLayout
+  title="OpenText xECM | Forefront Technologies"
+  description="OpenText Extended ECM (xECM) - integrate content management with SAP, Salesforce, Microsoft 365, and SuccessFactors. Expert xECM implementation services."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-purple-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-violet-500/20 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-gradient-to-r from-fuchsia-500/10 to-purple-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <!-- Integration badge with glow effect -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/20 to-violet-500/20 border border-purple-400/30 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 bg-purple-400 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-purple-300">Enterprise Integration</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+            OpenText
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-300 to-purple-400">Extended ECM</span>
+          </h1>
+
+          <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+            Extend your enterprise applications with powerful content management capabilities.
+            xECM integrates seamlessly with SAP, Salesforce, Microsoft 365, and SuccessFactors.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+              Connect with an Expert
+            </Button>
+            <Button href="/services/opentext-xecm" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              xECM Services
+            </Button>
+          </div>
+
+          <!-- Floating stats -->
+          <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+            <div>
+              <div class="text-3xl font-bold text-white">4+</div>
+              <div class="text-sm text-slate-400">Platform Integrations</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">24+</div>
+              <div class="text-sm text-slate-400">Years Partner</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">100%</div>
+              <div class="text-sm text-slate-400">Native Experience</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <!-- Decorative glow behind card -->
+          <div class="absolute -inset-4 bg-gradient-to-r from-purple-500/20 to-violet-500/20 rounded-3xl blur-2xl"></div>
+
+          <div class="relative bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10">
+            <!-- Integration grid -->
+            <div class="text-center mb-6">
+              <div class="text-sm text-purple-300 font-medium mb-4">Seamless Integrations</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors text-center">
+                <div class="text-2xl font-bold text-white mb-1">SAP</div>
+                <div class="text-xs text-slate-400">ECC & S/4HANA</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors text-center">
+                <div class="text-2xl font-bold text-white mb-1">Salesforce</div>
+                <div class="text-xs text-slate-400">Sales & Service Cloud</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors text-center">
+                <div class="text-2xl font-bold text-white mb-1">Microsoft</div>
+                <div class="text-xs text-slate-400">365 & SharePoint</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors text-center">
+                <div class="text-2xl font-bold text-white mb-1">SAP SF</div>
+                <div class="text-xs text-slate-400">SuccessFactors</div>
+              </div>
+            </div>
+
+            <!-- Features list -->
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Single Source of Truth</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Native User Experience</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Metadata Synchronization</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Integrations -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Integrations</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Connect Content to Business Applications
+        </h2>
+        <p class="text-lg text-text-muted">
+          xECM provides native integrations with leading enterprise applications,
+          bringing content management capabilities directly into the tools your teams use daily.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {integrations.map((integration) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={integration.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-3">
+              {integration.title}
+            </h3>
+            <p class="text-text-muted text-sm">
+              {integration.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits & Use Cases -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <Badge variant="primary" class="mb-4">Benefits</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Why Choose xECM
+          </h2>
+          <p class="text-text-muted mb-8">
+            By integrating content management with your business applications,
+            xECM eliminates silos and creates a seamless experience for your users.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {benefits.map((benefit) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{benefit}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Common Use Cases
+          </h3>
+          <div class="space-y-4">
+            {useCases.map((useCase) => (
+              <div class="flex items-start gap-4 p-4 bg-light-gray rounded-xl">
+                <div class="w-10 h-10 bg-primary-blue/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-primary-blue" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-dark-blue">{useCase.title}</h4>
+                  <p class="text-text-muted text-sm">{useCase.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <Badge variant="primary" class="mb-4">Related Solutions</Badge>
+        <h2 class="text-2xl font-bold text-dark-blue font-display">
+          Complete Your xECM Solution
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <Card href="/products/opentext-documentum" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            OpenText Documentum
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Enterprise content services platform that powers xECM.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/products/opentext-content-suite" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            Content Suite Platform
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Cloud-native ECM for complete lifecycle management.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/services/opentext-xecm" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            xECM Services
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Expert implementation, integration, and support services.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

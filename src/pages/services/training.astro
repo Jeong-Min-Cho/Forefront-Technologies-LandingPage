@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const trainingTypes = [
+  {
+    title: 'Administrator Training',
+    description: 'Comprehensive training for system administrators covering installation, configuration, security, and maintenance.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+    topics: ['System Configuration', 'Security Setup', 'User Management', 'Backup & Recovery'],
+  },
+  {
+    title: 'Developer Training',
+    description: 'Technical training for developers on API integration, customization, and application development.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+    topics: ['API Development', 'Custom Workflows', 'Integration Patterns', 'Best Practices'],
+  },
+  {
+    title: 'End-User Training',
+    description: 'User-focused training to maximize adoption and productivity with your content management system.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+    topics: ['Document Management', 'Search & Retrieval', 'Workflow Tasks', 'Collaboration'],
+  },
+  {
+    title: 'Custom Curriculum',
+    description: 'Tailored training programs designed for your specific implementation and business processes.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`,
+    topics: ['Role-Based Training', 'Process Training', 'Certification Prep', 'Refresher Courses'],
+  },
+];
+
+const deliveryMethods = [
+  { name: 'On-Site Training', description: 'In-person training at your location with hands-on exercises' },
+  { name: 'Virtual Instructor-Led', description: 'Live online sessions with interactive participation' },
+  { name: 'Self-Paced Online', description: 'On-demand video courses accessible anytime' },
+  { name: 'Hybrid Programs', description: 'Combination of online and in-person sessions' },
+];
+
+const products = [
+  { name: 'OpenText Documentum', href: '/services/documentum' },
+  { name: 'OpenText Content Suite', href: '/services/opentext-content-suite' },
+  { name: 'OpenText Application Enhancer', href: '/services/opentext-ax' },
+  { name: 'DocuSign', href: '/services/docusign' },
+  { name: 'Appian', href: '/services/appian' },
+  { name: 'DocStar ECM', href: '/services/docstar' },
+];
+---
+
+<BaseLayout
+  title="Training Services | Forefront Technologies"
+  description="Professional training services for ECM platforms including administrator, developer, and end-user training with flexible delivery options."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-lime-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-lime-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-green-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <!-- Training badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-lime-500/20 to-green-500/20 border border-lime-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-lime-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-lime-300">Training Services</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Professional
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-lime-400 via-green-300 to-lime-400">Training Services</span>
+        </h1>
+
+        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+          Comprehensive training programs for administrators, developers, and end-users
+          at all skill levels. Our expert instructors deliver tailored training to
+          maximize your team's productivity and ensure successful platform adoption.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+            Request Training
+          </Button>
+        </div>
+
+        <!-- Floating stats -->
+        <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+          <div>
+            <div class="text-3xl font-bold text-white">On-Site</div>
+            <div class="text-sm text-slate-400">Training</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">Virtual</div>
+            <div class="text-sm text-slate-400">Classes</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">Custom</div>
+            <div class="text-sm text-slate-400">Curriculum</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-lime-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Training Types -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Training Programs</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Training for Every Role
+        </h2>
+        <p class="text-lg text-text-muted">
+          We offer specialized training programs tailored to the needs
+          of different roles within your organization.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {trainingTypes.map((training) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={training.icon} />
+            </div>
+            <h3 class="text-xl font-bold text-dark-blue font-display mb-3">
+              {training.title}
+            </h3>
+            <p class="text-text-muted mb-4">
+              {training.description}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {training.topics.map((topic) => (
+                <span class="bg-white px-3 py-1 rounded-full text-sm text-text-dark">
+                  {topic}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery Methods -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Delivery Options</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Flexible Training Delivery
+          </h2>
+          <p class="text-text-muted mb-8">
+            Choose the training delivery method that works best for your team.
+            We offer multiple options to accommodate different learning preferences
+            and schedules.
+          </p>
+          <div class="space-y-4">
+            {deliveryMethods.map((method) => (
+              <div class="flex items-start gap-4 bg-white rounded-xl p-4">
+                <div class="w-10 h-10 bg-primary-blue/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-primary-blue" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-dark-blue">{method.name}</h4>
+                  <p class="text-text-muted text-sm">{method.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Product-Specific Training
+          </h3>
+          <p class="text-text-muted mb-6">
+            We provide training for all major ECM platforms:
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            {products.map((product) => (
+              <a
+                href={product.href}
+                class="bg-light-gray rounded-xl p-4 text-center hover:bg-primary-blue/10 transition-colors group"
+              >
+                <span class="font-medium text-dark-blue group-hover:text-primary-blue transition-colors text-sm">
+                  {product.name}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <Badge variant="primary" class="mb-4">Related Services</Badge>
+        <h2 class="text-2xl font-bold text-dark-blue font-display">
+          Complete Your Solution
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <Card href="/services/consulting" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            Consulting Services
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Expert consulting for your ECM projects.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/services/support" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            Support Services
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Ongoing technical support and assistance.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/services/migration-services" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            Migration Services
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Seamless migrations and upgrades.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

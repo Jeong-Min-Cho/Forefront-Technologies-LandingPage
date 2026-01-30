@@ -5,27 +5,13 @@ import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
 import CTA from '../../components/sections/CTA.astro';
 
-const services = [
+const coreServices = [
   {
     title: 'Consulting',
-    description: 'Expert guidance on strategy, architecture, and best practices for your document management initiatives.',
+    description: 'Expert guidance on digital transformation with over two decades of experience in Content Management Solutions.',
     href: '/services/consulting',
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>`,
-    features: ['Requirements Analysis', 'Solution Architecture', 'Technology Selection', 'Roadmap Planning'],
-  },
-  {
-    title: 'Implementation',
-    description: 'Full-service deployment of document management solutions including configuration, customization, and integration.',
-    href: '/services/implementation',
-    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
-    features: ['System Configuration', 'Custom Development', 'Integration Services', 'Testing & QA'],
-  },
-  {
-    title: 'Migration Services',
-    description: 'Seamless content migration from legacy systems to modern platforms with minimal business disruption.',
-    href: '/services/migration-services',
-    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>`,
-    features: ['Content Assessment', 'Migration Planning', 'Data Transformation', 'Validation & Testing'],
+    features: ['Solution Architecture', 'Development', 'System Unit Testing', 'Deployment Support'],
   },
   {
     title: 'Training',
@@ -35,50 +21,149 @@ const services = [
     features: ['Admin Training', 'Developer Workshops', 'End-User Training', 'Custom Curriculum'],
   },
   {
-    title: 'Technical Support',
+    title: 'Support',
     description: 'Ongoing technical support and maintenance to keep your systems running at peak performance.',
     href: '/services/support',
     icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>`,
-    features: ['24/7 Helpdesk', 'Remote Support', 'On-site Support', 'Proactive Monitoring'],
+    features: ['Helpdesk Support', 'Remote Assistance', 'On-site Support', 'Proactive Monitoring'],
   },
   {
-    title: 'Managed Services',
-    description: 'Complete management of your document management infrastructure so you can focus on your business.',
-    href: '/services/managed-services',
-    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" /></svg>`,
-    features: ['System Administration', 'Performance Tuning', 'Patch Management', 'Capacity Planning'],
+    title: 'Migration Services',
+    description: 'Seamless application upgrades and data migrations to reduce costs, mitigate risks, and enhance value.',
+    href: '/services/migration-services',
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>`,
+    features: ['Content Assessment', 'Migration Planning', 'Data Transformation', 'Validation & Testing'],
+  },
+];
+
+const productServices = [
+  {
+    title: 'OpenText Documentum',
+    description: 'Over 25 years of expertise with implementations, upgrades, support, training, and more.',
+    href: '/services/documentum',
+  },
+  {
+    title: 'OpenText Content Suite',
+    description: 'Complete services for Content Suite Platform deployment and management.',
+    href: '/services/opentext-content-suite',
+  },
+  {
+    title: 'OpenText Application Enhancer',
+    description: 'Four essential core services for AppEnhancer/AppXtender implementations.',
+    href: '/services/opentext-ax',
+  },
+  {
+    title: 'OpenText Intelligent Capture',
+    description: 'AI-powered document capture implementation and optimization.',
+    href: '/services/opentext-intelligent-capture',
+  },
+  {
+    title: 'OpenText xECM',
+    description: 'Extended ECM services for SAP, Salesforce, and Microsoft integrations.',
+    href: '/services/opentext-xecm',
+  },
+  {
+    title: 'DocuSign Services',
+    description: 'eSignature implementation, CLM configuration, and Documentum integration.',
+    href: '/services/docusign',
+  },
+  {
+    title: 'DocStar Services',
+    description: 'ECM implementation, workflow automation, and document management.',
+    href: '/services/docstar',
+  },
+  {
+    title: 'Appian Services',
+    description: 'Full end-to-end Appian consulting from requirements to support.',
+    href: '/services/appian',
+  },
+  {
+    title: 'EncomPaaS Services',
+    description: 'Information governance implementation and AI classification setup.',
+    href: '/services/encompaas',
   },
 ];
 ---
 
 <BaseLayout
   title="Professional Services | Forefront Technologies"
-  description="Professional services for enterprise document management including consulting, implementation, migration, training, and 24/7 support."
+  description="Professional services for enterprise content management including consulting, training, support, migration, and product-specific services."
 >
   <!-- Hero Section -->
-  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-cyan-500/20 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-gradient-to-r from-indigo-500/10 to-blue-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <Badge variant="default" class="bg-white/20 text-white mb-4">Services</Badge>
-        <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
-          Professional Services
+        <!-- Services badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-blue-300">Professional Services</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Professional
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400">Services</span>
         </h1>
-        <p class="text-xl text-white/80 mb-8">
-          From strategy to support, our team of certified professionals delivers
-          comprehensive services to maximize the value of your document management investment.
+
+        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+          Our goal is to help you on your digital transformation journey with industry-leading
+          technologies. We are the leader in digital content services with over two decades of experience.
         </p>
-        <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+
+        <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
           Schedule a Consultation
         </Button>
+
+        <!-- Floating stats -->
+        <div class="flex flex-wrap gap-8 pt-10 mt-10 border-t border-white/10">
+          <div>
+            <div class="text-3xl font-bold text-white">24+</div>
+            <div class="text-sm text-slate-400">Years Experience</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">50%+</div>
+            <div class="text-sm text-slate-400">Referral Business</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">F500</div>
+            <div class="text-sm text-slate-400">Enterprise Clients</div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
   </section>
 
-  <!-- Services Grid -->
+  <!-- Core Services Grid -->
   <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {services.map((service) => (
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <Badge variant="primary" class="mb-4">Core Services</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Enabling Your Organization
+        </h2>
+        <p class="text-lg text-text-muted">
+          We are here to enable your organization with the right solutions and the right
+          support to ensure the most successful delivery of your content management project.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {coreServices.map((service) => (
           <Card href={service.href} variant="bordered" padding="lg" class="group">
             <div class="w-14 h-14 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-5 group-hover:bg-primary-blue group-hover:text-white transition-all">
               <Fragment set:html={service.icon} />
@@ -115,8 +200,42 @@ const services = [
     </div>
   </section>
 
-  <!-- Why Choose Us -->
+  <!-- Product-Specific Services -->
   <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <Badge variant="primary" class="mb-4">Product Services</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Product-Specific Expertise
+        </h2>
+        <p class="text-lg text-text-muted">
+          Choose your consulting needs based on the product for specialized support.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {productServices.map((service) => (
+          <Card href={service.href} variant="default" padding="md" class="group bg-white">
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+              {service.title}
+            </h3>
+            <p class="text-text-muted text-sm mb-4">
+              {service.description}
+            </p>
+            <div class="flex items-center gap-1 text-primary-blue font-medium text-sm group-hover:gap-2 transition-all">
+              Learn More
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <Badge variant="primary" class="mb-4">Why Choose Us</Badge>
@@ -124,8 +243,8 @@ const services = [
           Experience That Delivers Results
         </h2>
         <p class="text-lg text-text-muted">
-          With over 24 years of experience, we've developed proven methodologies
-          and best practices that ensure project success.
+          As a testimony to our success, over fifty percent of our new business
+          is earned from our current clients.
         </p>
       </div>
 
@@ -133,22 +252,22 @@ const services = [
         <div class="text-center">
           <div class="text-4xl font-bold text-primary-blue font-display mb-2">24+</div>
           <div class="font-semibold text-dark-blue mb-1">Years Experience</div>
-          <div class="text-sm text-text-muted">Proven track record</div>
+          <div class="text-sm text-text-muted">Original Documentum Partner</div>
         </div>
         <div class="text-center">
-          <div class="text-4xl font-bold text-primary-blue font-display mb-2">500+</div>
-          <div class="font-semibold text-dark-blue mb-1">Projects Delivered</div>
-          <div class="text-sm text-text-muted">Across industries</div>
+          <div class="text-4xl font-bold text-primary-blue font-display mb-2">50%+</div>
+          <div class="font-semibold text-dark-blue mb-1">Referral Business</div>
+          <div class="text-sm text-text-muted">From current clients</div>
         </div>
         <div class="text-center">
-          <div class="text-4xl font-bold text-primary-blue font-display mb-2">50+</div>
-          <div class="font-semibold text-dark-blue mb-1">Certified Experts</div>
-          <div class="text-sm text-text-muted">On our team</div>
+          <div class="text-4xl font-bold text-primary-blue font-display mb-2">1000s</div>
+          <div class="font-semibold text-dark-blue mb-1">Hours of Expertise</div>
+          <div class="text-sm text-text-muted">In Documentum alone</div>
         </div>
         <div class="text-center">
-          <div class="text-4xl font-bold text-primary-blue font-display mb-2">99%</div>
-          <div class="font-semibold text-dark-blue mb-1">Client Satisfaction</div>
-          <div class="text-sm text-text-muted">Year over year</div>
+          <div class="text-4xl font-bold text-primary-blue font-display mb-2">F500</div>
+          <div class="font-semibold text-dark-blue mb-1">Enterprise Clients</div>
+          <div class="text-sm text-text-muted">Global corporations</div>
         </div>
       </div>
     </div>
