@@ -5,127 +5,259 @@ import Badge from '../../components/ui/Badge.astro';
 import Card from '../../components/ui/Card.astro';
 import CTA from '../../components/sections/CTA.astro';
 
-const consultingServices = [
+const technicalServices = [
+  'Solution Architecture',
+  'Development',
+  'System Unit Testing',
+  'Installation',
+  'Deployment',
+  'Troubleshooting',
+  'Deployment Support',
+];
+
+const consultingAreas = [
   {
-    title: 'Strategy & Roadmap',
-    description: 'Develop a comprehensive content management strategy aligned with your business objectives.',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>`,
+    title: 'Technical Consulting',
+    description: 'Once functional requirements are finalized, our consultants translate them into a detailed Solution Design Document (SDD) that serves as a roadmap throughout the project.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
   },
   {
-    title: 'Architecture Design',
-    description: 'Design scalable, secure architectures that meet your performance and compliance requirements.',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>`,
+    title: 'Quality Assurance',
+    description: 'Advanced QA strategy including unit and integration testing to mitigate issues during certification and acceptance process.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
   },
   {
-    title: 'Technology Assessment',
-    description: 'Evaluate current systems and recommend optimal solutions for your specific needs.',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>`,
+    title: 'Best Practices',
+    description: 'Our consultants utilize the latest industry standard tools and technologies to design and develop your project.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>`,
   },
   {
-    title: 'Process Optimization',
-    description: 'Analyze and improve document-centric business processes for maximum efficiency.',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`,
-  },
-  {
-    title: 'Compliance Consulting',
-    description: 'Ensure your content management practices meet regulatory and industry compliance standards.',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
-  },
-  {
-    title: 'Change Management',
-    description: 'Guide your organization through successful technology adoption and transformation.',
-    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+    title: 'Knowledge Transfer',
+    description: 'Upon completion and certification, our consultants transfer a fully implemented solution to your organization, ensuring project success.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>`,
   },
 ];
 
-const process = [
-  { step: '01', title: 'Discovery', description: 'Understand your business, challenges, and objectives' },
-  { step: '02', title: 'Analysis', description: 'Assess current state and identify opportunities' },
-  { step: '03', title: 'Strategy', description: 'Develop recommendations and roadmap' },
-  { step: '04', title: 'Execution', description: 'Support implementation and optimization' },
+const products = [
+  { name: 'OpenText Documentum', href: '/services/documentum' },
+  { name: 'OpenText Content Suite', href: '/services/opentext-content-suite' },
+  { name: 'OpenText Application Enhancer', href: '/services/opentext-ax' },
+  { name: 'OpenText xECM', href: '/services/opentext-xecm' },
+  { name: 'OpenText Intelligent Capture', href: '/services/opentext-intelligent-capture' },
+  { name: 'DocuSign', href: '/services/docusign' },
+  { name: 'Appian', href: '/services/appian' },
+  { name: 'DocStar', href: '/services/docstar' },
 ];
 ---
 
 <BaseLayout
   title="Consulting Services | Forefront Technologies"
-  description="Expert document management consulting services including strategy development, architecture design, technology assessment, and compliance consulting."
+  description="Technical consulting services for digital transformation. Expert guidance on content management solutions with over two decades of experience."
 >
   <!-- Hero Section -->
-  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-indigo-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <Badge variant="default" class="bg-white/20 text-white mb-4">Consulting Services</Badge>
-        <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
-          Strategic Document Management Consulting
+        <!-- Consulting badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-indigo-500/20 border border-blue-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-blue-300">Consulting Services</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Consulting
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-blue-400">Services</span>
         </h1>
-        <p class="text-xl text-white/80 mb-8">
-          Partner with our experienced consultants to develop and execute a content
-          management strategy that drives business value and competitive advantage.
+
+        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+          Our goal at Forefront Technologies is to help you on your digital transformation
+          journey with a variety of industry-leading technologies to achieve breakthrough growth.
+          We are the leader in digital content services with over two decades of experience.
         </p>
-        <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
-          Schedule a Consultation
-        </Button>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+            Contact Us
+          </Button>
+        </div>
+
+        <!-- Floating stats -->
+        <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+          <div>
+            <div class="text-3xl font-bold text-white">24+</div>
+            <div class="text-sm text-slate-400">Years</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">F500</div>
+            <div class="text-sm text-slate-400">Clients</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-white">50%</div>
+            <div class="text-sm text-slate-400">Referrals</div>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
   </section>
 
-  <!-- Services Grid -->
+  <!-- Technical Consulting -->
   <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <Badge variant="primary" class="mb-4">Our Expertise</Badge>
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Technical Consulting</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Expert Technical Guidance
+          </h2>
+          <p class="text-text-muted mb-6">
+            Once the functional requirements of the solution are finalized, our consultants
+            will translate them into a detailed Solution Design Document (SDD). This document
+            serves as a "roadmap" throughout the duration of the project.
+          </p>
+          <p class="text-text-muted mb-8">
+            Our advanced quality assurance strategy includes unit and integration testing
+            that will be performed to mitigate issues during the certification and acceptance
+            process. Our consultants utilize the latest industry standard tools and technologies
+            to design and develop your project.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {technicalServices.map((service) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{service}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-light-gray rounded-2xl p-8">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Our Approach
+          </h3>
+          <div class="space-y-4">
+            {consultingAreas.map((area) => (
+              <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                <div class="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div class="text-primary-blue">
+                    <Fragment set:html={area.icon} />
+                  </div>
+                </div>
+                <div>
+                  <h4 class="font-bold text-dark-blue mb-1">{area.title}</h4>
+                  <p class="text-text-muted text-sm">{area.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product-Specific Consulting -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <Badge variant="primary" class="mb-4">Product Consulting</Badge>
         <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
-          Comprehensive Consulting Services
+          Choose Your Consulting Needs Based on Product
         </h2>
         <p class="text-lg text-text-muted">
-          From initial strategy to ongoing optimization, we provide the guidance
-          you need to succeed.
+          We enable your organization with the right solutions and the right support
+          to ensure the most successful delivery of your content management project.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {consultingServices.map((service) => (
-          <div class="bg-light-gray rounded-2xl p-6">
-            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
-              <Fragment set:html={service.icon} />
-            </div>
-            <h3 class="text-lg font-bold text-dark-blue font-display mb-2">
-              {service.title}
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {products.map((product) => (
+          <a
+            href={product.href}
+            class="bg-white rounded-xl p-5 text-center hover:shadow-lg hover:border-primary-blue border border-transparent transition-all group"
+          >
+            <h3 class="font-bold text-dark-blue group-hover:text-primary-blue transition-colors">
+              {product.name}
             </h3>
-            <p class="text-text-muted text-sm">
-              {service.description}
-            </p>
-          </div>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Process -->
-  <section class="py-20 bg-light-gray">
+  <!-- Why FFT -->
+  <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <Badge variant="primary" class="mb-4">Our Process</Badge>
-        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
-          A Proven Approach to Success
-        </h2>
-      </div>
-
-      <div class="grid md:grid-cols-4 gap-8">
-        {process.map((item, index) => (
-          <div class="relative">
-            {index < process.length - 1 && (
-              <div class="hidden md:block absolute top-8 left-1/2 w-full h-0.5 bg-primary-blue/20"></div>
-            )}
-            <div class="relative bg-white rounded-2xl p-6 text-center">
-              <div class="w-16 h-16 bg-primary-blue rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">
-                {item.step}
-              </div>
-              <h3 class="text-lg font-bold text-dark-blue font-display mb-2">{item.title}</h3>
-              <p class="text-text-muted text-sm">{item.description}</p>
+      <div class="bg-gradient-to-br from-primary-blue to-dark-blue rounded-2xl p-8 lg:p-12 text-white">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <Badge variant="default" class="bg-white/20 text-white mb-4">Why Choose Us</Badge>
+            <h2 class="text-3xl font-bold font-display mb-4">
+              The Original Documentum Services Partner
+            </h2>
+            <p class="text-white/80 mb-6">
+              Forefront Technologies has earned trust within the Documentum community as a
+              certified partner for over 20 years. We offer full low-code solutions from
+              requirements gathering and design, to training and support.
+            </p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>24+ years of experience</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>50%+ business from referrals</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Fortune 500 clients</span>
+              </li>
+            </ul>
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Start Your Project
+            </Button>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white/10 rounded-xl p-6 text-center">
+              <div class="text-4xl font-bold mb-2">24+</div>
+              <div class="text-sm text-white/70">Years Experience</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-6 text-center">
+              <div class="text-4xl font-bold mb-2">50%+</div>
+              <div class="text-sm text-white/70">Referral Business</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-6 text-center">
+              <div class="text-4xl font-bold mb-2">F500</div>
+              <div class="text-sm text-white/70">Enterprise Clients</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-6 text-center">
+              <div class="text-4xl font-bold mb-2">1000s</div>
+              <div class="text-sm text-white/70">Hours of Expertise</div>
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </div>
   </section>

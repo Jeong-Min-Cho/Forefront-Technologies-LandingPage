@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  {
+    title: 'AI-Powered Classification',
+    description: 'Machine learning automatically classifies documents based on content, reducing manual sorting and improving accuracy.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>`,
+  },
+  {
+    title: 'Intelligent Data Extraction',
+    description: 'Extract key data fields from documents automatically using AI and machine learning models.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>`,
+  },
+  {
+    title: 'Multi-Channel Capture',
+    description: 'Capture documents from scanners, email, mobile devices, fax, and digital sources in a unified workflow.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`,
+  },
+  {
+    title: 'Advanced OCR',
+    description: 'Industry-leading OCR engine with support for multiple languages, handwriting recognition, and form processing.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" /></svg>`,
+  },
+  {
+    title: 'Workflow Integration',
+    description: 'Route captured documents to downstream systems and workflows based on classification and extracted data.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
+  },
+  {
+    title: 'Validation & QA',
+    description: 'Built-in validation rules and quality assurance tools ensure data accuracy before export.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+  },
+];
+
+const capabilities = [
+  'Machine Learning Classification',
+  'Intelligent Data Extraction',
+  'Multi-Channel Input',
+  'Advanced OCR Engine',
+  'Handwriting Recognition',
+  'Form Processing',
+  'Barcode Recognition',
+  'Image Enhancement',
+  'Validation Rules',
+  'Workflow Routing',
+];
+
+const useCases = [
+  { title: 'Invoice Processing', description: 'Automate AP with intelligent invoice capture' },
+  { title: 'Claims Processing', description: 'Accelerate insurance claims with AI extraction' },
+  { title: 'Mailroom Automation', description: 'Digitize and route incoming mail automatically' },
+  { title: 'HR Onboarding', description: 'Capture and process employee documents' },
+  { title: 'Contract Processing', description: 'Extract key terms from contracts' },
+  { title: 'Healthcare Records', description: 'Process patient forms and medical records' },
+];
+---
+
+<BaseLayout
+  title="OpenText Intelligent Capture | Forefront Technologies"
+  description="OpenText Intelligent Capture (formerly Captiva) - AI-powered document capture and classification. Expert implementation services."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-cyan-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-cyan-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-sky-500/20 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-gradient-to-r from-teal-500/10 to-cyan-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <!-- AI badge with glow effect -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-sky-500/20 border border-cyan-400/30 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-cyan-300">AI-Powered Capture</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+            OpenText
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-cyan-400">Intelligent Capture</span>
+          </h1>
+
+          <p class="text-xl text-slate-300 mb-4 leading-relaxed">
+            Formerly Captiva, OpenText Intelligent Capture uses AI and machine learning
+            to automatically classify documents and extract critical business data.
+          </p>
+          <p class="text-lg text-slate-400 mb-8">
+            Transform paper-based processes into efficient digital workflows.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+              Connect with an Expert
+            </Button>
+            <Button href="/services/opentext-intelligent-capture" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Capture Services
+            </Button>
+          </div>
+
+          <!-- Floating stats -->
+          <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+            <div>
+              <div class="text-3xl font-bold text-white">AI</div>
+              <div class="text-sm text-slate-400">ML Classification</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">99%+</div>
+              <div class="text-sm text-slate-400">OCR Accuracy</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">100+</div>
+              <div class="text-sm text-slate-400">Languages</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <!-- Decorative glow behind card -->
+          <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-sky-500/20 rounded-3xl blur-2xl"></div>
+
+          <div class="relative bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10">
+            <!-- AI Features grid -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">ML</div>
+                <div class="text-sm text-slate-400">Classification</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">IDP</div>
+                <div class="text-sm text-slate-400">Data Extraction</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">OCR</div>
+                <div class="text-sm text-slate-400">Advanced Engine</div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-colors">
+                <div class="text-4xl font-bold text-white mb-1">QA</div>
+                <div class="text-sm text-slate-400">Validation</div>
+              </div>
+            </div>
+
+            <!-- Features list -->
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Multi-Channel Capture</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Handwriting Recognition</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-300">
+                <svg class="w-5 h-5 text-cyan-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">Workflow Integration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Intelligent Document Processing
+        </h2>
+        <p class="text-lg text-text-muted">
+          Leverage AI and machine learning to automate document capture,
+          classification, and data extraction at scale.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={feature.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-3">
+              {feature.title}
+            </h3>
+            <p class="text-text-muted text-sm">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities & Use Cases -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <Badge variant="primary" class="mb-4">Capabilities</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Enterprise Capture Features
+          </h2>
+          <p class="text-text-muted mb-8">
+            Intelligent Capture provides comprehensive capabilities for
+            automating document-intensive processes.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {capabilities.map((capability) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{capability}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Common Use Cases
+          </h3>
+          <div class="space-y-4">
+            {useCases.map((useCase) => (
+              <div class="flex items-start gap-4 p-4 bg-light-gray rounded-xl">
+                <div class="w-10 h-10 bg-primary-blue/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5 text-primary-blue" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-dark-blue">{useCase.title}</h4>
+                  <p class="text-text-muted text-sm">{useCase.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <Badge variant="primary" class="mb-4">Related Solutions</Badge>
+        <h2 class="text-2xl font-bold text-dark-blue font-display">
+          Complete Your Capture Solution
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <Card href="/products/opentext-documentum" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            OpenText Documentum
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Store captured documents in a secure enterprise repository.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/products/opentext-content-suite" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            Content Suite Platform
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Cloud-native ECM for captured content management.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+
+        <Card href="/products/opentext-xecm" variant="bordered" padding="md" class="group">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">
+            OpenText xECM
+          </h3>
+          <p class="text-text-muted text-sm mb-4">
+            Route captured content to SAP and other applications.
+          </p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

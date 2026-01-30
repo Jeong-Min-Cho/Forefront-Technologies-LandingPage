@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const services = [
+  {
+    title: 'Implementation',
+    description: 'Full DocStar ECM deployment including document repositories, security, and user setup.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>`,
+  },
+  {
+    title: 'Workflow Automation',
+    description: 'Design and implement automated workflows for document routing and approvals.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
+  },
+  {
+    title: 'AP Automation',
+    description: 'Accounts payable automation with invoice capture, routing, and ERP integration.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+  },
+  {
+    title: 'Integration Services',
+    description: 'Connect DocStar with Epicor ERP and other business applications.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" /></svg>`,
+  },
+  {
+    title: 'Migration',
+    description: 'Migrate documents and data from legacy systems to DocStar ECM.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>`,
+  },
+  {
+    title: 'Training & Support',
+    description: 'User training and ongoing technical support for your DocStar environment.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>`,
+  },
+];
+
+const capabilities = [
+  'Document Repository Setup',
+  'Security Configuration',
+  'Workflow Design',
+  'AP Automation',
+  'Capture Configuration',
+  'ERP Integration',
+  'User Training',
+  'Technical Support',
+];
+---
+
+<BaseLayout
+  title="DocStar Services | Forefront Technologies"
+  description="DocStar ECM implementation, workflow automation, AP automation, integration, and support services."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <!-- Complex gradient background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900"></div>
+
+    <!-- Animated mesh gradient overlay -->
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-teal-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-cyan-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <!-- DocStar badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-teal-500/20 to-cyan-500/20 border border-teal-400/30 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-teal-300">DocStar Services</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+            DocStar
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-300 to-teal-400">Services</span>
+          </h1>
+
+          <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+            Comprehensive DocStar ECM services from implementation to support.
+            We help mid-size organizations implement document management and
+            workflow automation solutions that drive efficiency.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+              Connect with an Expert
+            </Button>
+            <Button href="/products/docstar" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              About DocStar
+            </Button>
+          </div>
+
+          <!-- Floating stats -->
+          <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+            <div>
+              <div class="text-3xl font-bold text-white">ECM</div>
+              <div class="text-sm text-slate-400">Deployment</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">AP</div>
+              <div class="text-sm text-slate-400">Automation</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">ERP</div>
+              <div class="text-sm text-slate-400">Integration</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10">
+            <div class="flex items-center justify-center mb-6">
+              <img src="/logos/docstar_only_teal_logo-1920w.webp" alt="DocStar" class="h-12 w-auto" />
+            </div>
+            <div class="text-center mb-6">
+              <div class="text-2xl font-bold font-display mb-2 text-white">DocStar Partner</div>
+              <div class="text-slate-400">ECM Implementation Experts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom decorative element -->
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Our Services</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          DocStar Services
+        </h2>
+        <p class="text-lg text-text-muted">
+          End-to-end DocStar services for document management and workflow automation.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {services.map((service) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={service.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-3">
+              {service.title}
+            </h3>
+            <p class="text-text-muted text-sm">
+              {service.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <Badge variant="primary" class="mb-4">Capabilities</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+          Service Capabilities
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {capabilities.map((capability) => (
+            <div class="bg-white rounded-xl p-4 text-center">
+              <span class="text-sm font-medium text-text-dark">{capability}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

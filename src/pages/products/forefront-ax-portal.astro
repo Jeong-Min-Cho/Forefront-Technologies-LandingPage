@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  { title: 'Self-Service Portal', description: 'End users access documents without requiring Application Enhancer desktop client.' },
+  { title: 'Web-Based Access', description: 'Browser-based interface works on any device without installation.' },
+  { title: 'Search & Retrieval', description: 'Powerful search capabilities to find documents quickly.' },
+  { title: 'Document Viewing', description: 'View documents directly in the browser with annotation support.' },
+  { title: 'Secure Access', description: 'Role-based permissions ensure users only see authorized content.' },
+  { title: 'Mobile Friendly', description: 'Responsive design works on tablets and mobile devices.' },
+];
+
+const benefits = [
+  'Reduce desktop client deployments',
+  'Enable remote and mobile access',
+  'Lower IT support burden',
+  'Improve user adoption',
+  'Extend AppEnhancer investment',
+];
+---
+
+<BaseLayout
+  title="Forefront AX Portal | Forefront Technologies"
+  description="Web-based self-service portal for OpenText Application Enhancer. Enable browser-based document access without desktop client installation."
+>
+  <!-- Hero Section -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"></div>
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-indigo-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-indigo-500/20 border border-blue-400/30 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-blue-300">FFT Product</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+            Forefront
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-blue-400">AX Portal</span>
+          </h1>
+
+          <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+            Web-based self-service portal for OpenText Application Enhancer.
+            Enable browser-based document access without desktop client installation.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+              Request Demo
+            </Button>
+            <Button href="/products/opentext-application-enhancer" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              About AppEnhancer
+            </Button>
+          </div>
+
+          <div class="flex flex-wrap gap-8 pt-6 border-t border-white/10">
+            <div>
+              <div class="text-3xl font-bold text-white">Web</div>
+              <div class="text-sm text-slate-400">Based</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">Zero</div>
+              <div class="text-sm text-slate-400">Install</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white">Mobile</div>
+              <div class="text-sm text-slate-400">Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-r from-blue-500/20 to-indigo-500/20 rounded-3xl blur-2xl"></div>
+          <div class="relative bg-white/5 backdrop-blur-xl rounded-2xl p-8 border border-white/10">
+            <div class="text-center mb-6">
+              <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 text-white mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Developed by FFT</h3>
+              <p class="text-slate-400 text-sm">Extend your AppEnhancer investment</p>
+            </div>
+            <ul class="space-y-3">
+              {benefits.map((benefit) => (
+                <li class="flex items-center gap-2 text-slate-300 text-sm">
+                  <svg class="w-5 h-5 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">Portal Capabilities</h2>
+        <p class="text-lg text-text-muted">
+          Give your users secure, web-based access to Application Enhancer content.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2">{feature.title}</h3>
+            <p class="text-text-muted text-sm">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <Badge variant="primary" class="mb-4">Related Products</Badge>
+        <h2 class="text-2xl font-bold text-dark-blue font-display">Application Enhancer Solutions</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <Card href="/products/opentext-application-enhancer" variant="bordered" padding="md" class="group bg-white">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">OpenText Application Enhancer</h3>
+          <p class="text-text-muted text-sm mb-4">Document imaging and management platform.</p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+        <Card href="/products/forefront-appenhancer-export" variant="bordered" padding="md" class="group bg-white">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">AppEnhancer Export Utility</h3>
+          <p class="text-text-muted text-sm mb-4">Bulk export and migration tool.</p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+        <Card href="/services/opentext-ax" variant="bordered" padding="md" class="group bg-white">
+          <h3 class="text-lg font-bold text-dark-blue font-display mb-2 group-hover:text-primary-blue transition-colors">AppEnhancer Services</h3>
+          <p class="text-text-muted text-sm mb-4">Implementation and support services.</p>
+          <span class="text-primary-blue font-medium text-sm">Learn more →</span>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

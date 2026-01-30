@@ -3,9 +3,25 @@ import Button from '../ui/Button.astro';
 ---
 
 <section class="relative min-h-[85vh] flex items-center overflow-hidden">
-  <!-- Video Background -->
-  <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
-    <source src="/mixkit-man-working-on-his-laptop-308+(1)-v.mp4" type="video/mp4" />
+  <!-- Static Poster (shows immediately for fast LCP) -->
+  <img
+    src="/hero-poster.jpg"
+    alt=""
+    class="absolute inset-0 w-full h-full object-cover hero-poster"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <!-- Video Background (lazy loaded after page load) -->
+  <video
+    id="hero-video"
+    autoplay
+    loop
+    muted
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500"
+    preload="none"
+  >
+    <source data-src="/mixkit-man-working-on-his-laptop-308+(1)-v.mp4" type="video/mp4" />
   </video>
   <!-- Dark Overlay -->
   <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30"></div>
@@ -51,3 +67,33 @@ import Button from '../ui/Button.astro';
     </a>
   </div>
 </section>
+
+<script>
+  // Lazy load hero video after page is interactive
+  function loadHeroVideo() {
+    const video = document.getElementById('hero-video') as HTMLVideoElement;
+    const source = video?.querySelector('source');
+    const poster = document.querySelector('.hero-poster') as HTMLElement;
+
+    if (video && source && source.dataset.src) {
+      source.src = source.dataset.src;
+      video.load();
+
+      video.addEventListener('canplay', () => {
+        video.classList.remove('opacity-0');
+        video.classList.add('opacity-100');
+        // Fade out poster
+        if (poster) {
+          poster.style.opacity = '0';
+        }
+      }, { once: true });
+    }
+  }
+
+  // Load video after page is fully loaded
+  if (document.readyState === 'complete') {
+    loadHeroVideo();
+  } else {
+    window.addEventListener('load', loadHeroVideo);
+  }
+</script>

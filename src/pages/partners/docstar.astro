@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  {
+    name: 'Document Capture',
+    description: 'Capture documents from various sources including scanners, email, mobile devices, and desktop applications with intelligent data extraction.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
+  },
+  {
+    name: 'Central Repository',
+    description: 'Store all your business documents in a secure, centralized repository with version control and complete audit trails.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>`,
+  },
+  {
+    name: 'Workflow Automation',
+    description: 'Automate document-centric business processes with configurable workflows for approvals, routing, and notifications.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
+  },
+  {
+    name: 'Quick Search & Retrieval',
+    description: 'Find any document in seconds with powerful full-text search, metadata filtering, and saved search capabilities.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>`,
+  },
+  {
+    name: 'System Integration',
+    description: 'Integrate with ERP, CRM, and other business systems to streamline processes and eliminate manual data entry.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" /></svg>`,
+  },
+  {
+    name: 'Mobile Access',
+    description: 'Access, approve, and manage documents from anywhere with mobile applications for iOS and Android.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>`,
+  },
+];
+
+const services = [
+  'DocStar Implementation',
+  'Software Configuration',
+  'Data Migration',
+  'Custom Development',
+  'System Integration',
+  'User Training',
+  'Workflow Design',
+  'Ongoing Support',
+];
+
+const benefits = [
+  { title: 'Streamlined Workflows', description: 'Eliminate manual processes and paper-based bottlenecks.' },
+  { title: 'Improved Efficiency', description: 'Find documents instantly instead of searching through files.' },
+  { title: 'Better Collaboration', description: 'Share documents securely with team members and stakeholders.' },
+  { title: 'Reduced Costs', description: 'Cut paper, storage, and labor costs significantly.' },
+  { title: 'Enhanced Security', description: 'Control access with role-based permissions and encryption.' },
+  { title: 'Scalable Growth', description: 'Start small and expand as your business grows.' },
+];
+---
+
+<BaseLayout
+  title="DocStar Partnership | Forefront Technologies"
+  description="Certified DocStar partner providing comprehensive ECM solutions for document management, workflow automation, and AP automation."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Partner</Badge>
+            <Badge variant="default" class="bg-green-500/20 text-green-200">Certified</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            DocStar Partnership
+          </h1>
+          <p class="text-xl text-white/80 mb-8">
+            As a proud DocStar partner, we empower organizations to take control of their documents
+            and information with comprehensive ECM solutions that streamline workflows and boost efficiency.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Get Started
+            </Button>
+            <Button href="/services" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Our Services
+            </Button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-center justify-center mb-6">
+              <img src="/logos/docstar_only_teal_logo-1920w.webp" alt="DocStar" class="h-16 w-auto" />
+            </div>
+            <div class="text-center">
+              <div class="text-lg font-medium mb-2">Enterprise Content Management</div>
+              <div class="text-white/70">Simplified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          DocStar ECM Capabilities
+        </h2>
+        <p class="text-lg text-text-muted">
+          A complete platform to manage all your business documents digitally.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={feature.icon} />
+            </div>
+            <h3 class="text-lg font-bold text-dark-blue font-display mb-2">
+              {feature.name}
+            </h3>
+            <p class="text-text-muted text-sm">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Benefits -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <Badge variant="primary" class="mb-4">Services</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Our DocStar Services
+          </h2>
+          <p class="text-text-muted mb-8">
+            We work with clients to understand specific document management challenges
+            and recommend the best DocStar solution for their needs.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {services.map((service) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{service}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <Badge variant="primary" class="mb-4">Benefits</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            Key Benefits
+          </h2>
+          <div class="grid grid-cols-2 gap-4">
+            {benefits.map((benefit) => (
+              <div class="bg-white rounded-xl p-4">
+                <h3 class="font-bold text-dark-blue mb-1 text-sm">{benefit.title}</h3>
+                <p class="text-text-muted text-xs">{benefit.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

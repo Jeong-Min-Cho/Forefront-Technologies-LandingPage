@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
-import Badge from '../components/ui/Badge.astro';
 
 const contactInfo = [
   {
@@ -38,19 +37,33 @@ const inquiryTypes = [
   description="Get in touch with Forefront Technologies. Contact us for enterprise document management solutions, consulting services, and support."
 >
   <!-- Hero Section -->
-  <section class="py-20 bg-light-gray">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"></div>
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-indigo-500/20 to-transparent rounded-full blur-3xl"></div>
+    </div>
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto">
-        <Badge variant="primary" class="mb-4">Contact Us</Badge>
-        <h1 class="text-4xl sm:text-5xl font-bold text-dark-blue font-display mb-6">
-          Let's Start a Conversation
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-indigo-500/20 border border-blue-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-blue-300">Get In Touch</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Let's Start a
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-blue-400">Conversation</span>
         </h1>
-        <p class="text-xl text-text-muted">
+
+        <p class="text-xl text-slate-300 leading-relaxed">
           Have questions about our solutions? Ready to start a project? We're here to help
           you transform your document management infrastructure.
         </p>
       </div>
     </div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
   </section>
 
   <!-- Contact Form & Info -->
@@ -67,8 +80,8 @@ const inquiryTypes = [
 
           <div class="space-y-6">
             {contactInfo.map((info) => (
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue flex-shrink-0">
+              <div class="flex items-start gap-4 group">
+                <div class="w-12 h-12 bg-gradient-to-br from-primary-blue/10 to-indigo-500/10 rounded-xl flex items-center justify-center text-primary-blue group-hover:from-primary-blue group-hover:to-indigo-500 group-hover:text-white transition-all flex-shrink-0">
                   <Fragment set:html={info.icon} />
                 </div>
                 <div>
@@ -86,21 +99,27 @@ const inquiryTypes = [
           </div>
 
           <!-- Office Hours -->
-          <div class="mt-10 p-6 bg-light-gray rounded-xl">
-            <h3 class="font-semibold text-dark-blue mb-4">Office Hours</h3>
+          <div class="mt-10 p-6 bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl border border-slate-100">
+            <h3 class="font-semibold text-dark-blue mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Office Hours
+            </h3>
             <div class="space-y-2 text-sm">
               <div class="flex justify-between">
                 <span class="text-text-muted">Monday - Friday</span>
-                <span class="text-text-dark">8:00 AM - 6:00 PM EST</span>
+                <span class="text-dark-blue font-medium">8:00 AM - 6:00 PM EST</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-text-muted">Saturday - Sunday</span>
-                <span class="text-text-dark">Closed</span>
+                <span class="text-dark-blue font-medium">Closed</span>
               </div>
             </div>
-            <div class="mt-4 pt-4 border-t border-gray-200">
+            <div class="mt-4 pt-4 border-t border-slate-200">
               <p class="text-sm text-text-muted">
-                24/7 support available for existing clients via the customer portal.
+                24/7 support available for existing clients via the
+                <a href="https://support.fftechnologies.com" class="text-primary-blue hover:underline">customer portal</a>.
               </p>
             </div>
           </div>
@@ -108,13 +127,13 @@ const inquiryTypes = [
 
         <!-- Contact Form -->
         <div class="lg:col-span-2">
-          <div class="bg-white border border-gray-200 rounded-2xl p-8">
+          <div class="bg-white border border-gray-100 rounded-2xl p-8 shadow-xl shadow-slate-200/50">
             <h2 class="text-2xl font-bold text-dark-blue font-display mb-6">Send Us a Message</h2>
 
             <form id="contact-form" class="space-y-6">
               <div class="grid sm:grid-cols-2 gap-6">
                 <div>
-                  <label for="firstName" class="block text-sm font-medium text-text-dark mb-2">
+                  <label for="firstName" class="block text-sm font-medium text-dark-blue mb-2">
                     First Name <span class="text-red-500">*</span>
                   </label>
                   <input
@@ -122,12 +141,12 @@ const inquiryTypes = [
                     id="firstName"
                     name="firstName"
                     required
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors"
+                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-blue/20 focus:border-primary-blue focus:bg-white transition-all"
                     placeholder="John"
                   />
                 </div>
                 <div>
-                  <label for="lastName" class="block text-sm font-medium text-text-dark mb-2">
+                  <label for="lastName" class="block text-sm font-medium text-dark-blue mb-2">
                     Last Name <span class="text-red-500">*</span>
                   </label>
                   <input
@@ -135,7 +154,7 @@ const inquiryTypes = [
                     id="lastName"
                     name="lastName"
                     required
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors"
+                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-blue/20 focus:border-primary-blue focus:bg-white transition-all"
                     placeholder="Doe"
                   />
                 </div>
@@ -143,7 +162,7 @@ const inquiryTypes = [
 
               <div class="grid sm:grid-cols-2 gap-6">
                 <div>
-                  <label for="email" class="block text-sm font-medium text-text-dark mb-2">
+                  <label for="email" class="block text-sm font-medium text-dark-blue mb-2">
                     Email <span class="text-red-500">*</span>
                   </label>
                   <input
@@ -151,19 +170,19 @@ const inquiryTypes = [
                     id="email"
                     name="email"
                     required
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors"
+                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-blue/20 focus:border-primary-blue focus:bg-white transition-all"
                     placeholder="john@company.com"
                   />
                 </div>
                 <div>
-                  <label for="phone" class="block text-sm font-medium text-text-dark mb-2">
+                  <label for="phone" class="block text-sm font-medium text-dark-blue mb-2">
                     Phone
                   </label>
                   <input
                     type="tel"
                     id="phone"
                     name="phone"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors"
+                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-blue/20 focus:border-primary-blue focus:bg-white transition-all"
                     placeholder="(555) 123-4567"
                   />
                 </div>
@@ -171,26 +190,26 @@ const inquiryTypes = [
 
               <div class="grid sm:grid-cols-2 gap-6">
                 <div>
-                  <label for="company" class="block text-sm font-medium text-text-dark mb-2">
+                  <label for="company" class="block text-sm font-medium text-dark-blue mb-2">
                     Company
                   </label>
                   <input
                     type="text"
                     id="company"
                     name="company"
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors"
+                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-blue/20 focus:border-primary-blue focus:bg-white transition-all"
                     placeholder="Company Name"
                   />
                 </div>
                 <div>
-                  <label for="inquiryType" class="block text-sm font-medium text-text-dark mb-2">
+                  <label for="inquiryType" class="block text-sm font-medium text-dark-blue mb-2">
                     Inquiry Type <span class="text-red-500">*</span>
                   </label>
                   <select
                     id="inquiryType"
                     name="inquiryType"
                     required
-                    class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors bg-white"
+                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-blue/20 focus:border-primary-blue focus:bg-white transition-all"
                   >
                     <option value="">Select an option</option>
                     {inquiryTypes.map((type) => (
@@ -201,7 +220,7 @@ const inquiryTypes = [
               </div>
 
               <div>
-                <label for="message" class="block text-sm font-medium text-text-dark mb-2">
+                <label for="message" class="block text-sm font-medium text-dark-blue mb-2">
                   Message <span class="text-red-500">*</span>
                 </label>
                 <textarea
@@ -209,7 +228,7 @@ const inquiryTypes = [
                   name="message"
                   rows="5"
                   required
-                  class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition-colors resize-none"
+                  class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-blue/20 focus:border-primary-blue focus:bg-white transition-all resize-none"
                   placeholder="Tell us about your project or inquiry..."
                 ></textarea>
               </div>
@@ -220,7 +239,7 @@ const inquiryTypes = [
                   id="consent"
                   name="consent"
                   required
-                  class="mt-1 w-4 h-4 text-primary-blue border-gray-300 rounded focus:ring-primary-blue"
+                  class="mt-1 w-4 h-4 text-primary-blue border-slate-300 rounded focus:ring-primary-blue"
                 />
                 <label for="consent" class="text-sm text-text-muted">
                   I agree to receive communications from Forefront Technologies. You can unsubscribe
@@ -237,17 +256,70 @@ const inquiryTypes = [
             </form>
 
             <!-- Success Message (hidden by default) -->
-            <div id="success-message" class="hidden text-center py-8">
-              <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div id="success-message" class="hidden text-center py-12">
+              <div class="w-20 h-20 bg-gradient-to-br from-emerald-400 to-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-200">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 class="text-xl font-bold text-dark-blue mb-2">Message Sent!</h3>
-              <p class="text-text-muted">
-                Thank you for reaching out. We'll get back to you within 1-2 business days.
+              <h3 class="text-2xl font-bold text-dark-blue font-display mb-2">Message Sent!</h3>
+              <p class="text-text-muted max-w-md mx-auto">
+                Thank you for reaching out. Our team will review your message and get back to you within 1-2 business days.
               </p>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map / Additional CTA Section -->
+  <section class="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-white font-display mb-6">
+            Ready to Transform Your Document Management?
+          </h2>
+          <p class="text-slate-300 text-lg mb-8">
+            With over 25 years of experience as an original Documentum partner, we have the expertise
+            to guide your organization through any document management challenge.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <div class="flex items-center gap-2 text-slate-300">
+              <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>Free Consultation</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>Expert Guidance</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span>Proven Results</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+          <div class="text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 text-white mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Schedule a Call</h3>
+            <p class="text-slate-400 mb-6">
+              Book a 30-minute discovery call with one of our experts.
+            </p>
+            <Button href="mailto:sales@fftechnologies.com" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90">
+              Book a Meeting
+            </Button>
           </div>
         </div>
       </div>

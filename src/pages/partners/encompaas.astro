@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const features = [
+  {
+    name: 'AI-Powered Classification',
+    description: 'Automatically classify and categorize content using advanced AI and machine learning to ensure proper governance and retention.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>`,
+  },
+  {
+    name: 'Records Management',
+    description: 'Comprehensive records management with automated retention schedules, legal holds, and disposition workflows.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>`,
+  },
+  {
+    name: 'Regulatory Compliance',
+    description: 'Meet regulatory requirements including GDPR, CCPA, HIPAA, and industry-specific regulations with automated compliance workflows.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
+  },
+  {
+    name: 'Information Discovery',
+    description: 'Discover and analyze information across your enterprise to understand what data you have and how it should be managed.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>`,
+  },
+];
+
+const benefits = [
+  {
+    title: 'Reduce Risk',
+    description: 'Minimize legal and regulatory risk with automated compliance and defensible disposition.',
+  },
+  {
+    title: 'Cut Costs',
+    description: 'Reduce storage costs by identifying and properly disposing of redundant, obsolete, and trivial content.',
+  },
+  {
+    title: 'Improve Efficiency',
+    description: 'Automate manual governance tasks and empower employees to find information quickly.',
+  },
+  {
+    title: 'Enable Analytics',
+    description: 'Gain insights into your information landscape to make better business decisions.',
+  },
+];
+
+const services = [
+  'Information Governance Assessment',
+  'EncomPaaS Implementation',
+  'Records Management Setup',
+  'AI Classification Training',
+  'Policy Configuration',
+  'Integration Services',
+  'User Training',
+  'Ongoing Support',
+];
+---
+
+<BaseLayout
+  title="EncomPaaS Partnership | Forefront Technologies"
+  description="Partner for intelligent information governance solutions. Manage, protect, and derive value from your information assets with AI-powered compliance."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Partner</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            EncomPaaS Partnership
+          </h1>
+          <p class="text-xl text-white/80 mb-8">
+            Intelligent information governance solutions that help organizations manage, protect,
+            and derive value from their information assets with AI-powered compliance automation.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Schedule Assessment
+            </Button>
+            <Button href="/services" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Our Services
+            </Button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-center justify-center mb-6">
+              <img src="/logos/encompaas-logo-updated-1.svg" alt="EncomPaaS" class="h-16 w-auto" />
+            </div>
+            <div class="text-center">
+              <div class="text-lg font-medium mb-2">AI-Powered</div>
+              <div class="text-white/70">Information Governance</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Features</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Intelligent Information Governance
+        </h2>
+        <p class="text-lg text-text-muted">
+          Leverage AI to automatically manage your information throughout its lifecycle.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {features.map((feature) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={feature.icon} />
+            </div>
+            <h3 class="text-xl font-bold text-dark-blue font-display mb-3">
+              {feature.name}
+            </h3>
+            <p class="text-text-muted">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits & Services -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <Badge variant="primary" class="mb-4">Benefits</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-8">
+            Why Information Governance Matters
+          </h2>
+          <div class="space-y-4">
+            {benefits.map((benefit) => (
+              <div class="bg-white rounded-xl p-5">
+                <h3 class="font-bold text-dark-blue mb-2">{benefit.title}</h3>
+                <p class="text-text-muted text-sm">{benefit.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <Badge variant="primary" class="mb-4">Services</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-8">
+            Our EncomPaaS Services
+          </h2>
+          <div class="bg-white rounded-2xl p-6">
+            <div class="space-y-3">
+              {services.map((service) => (
+                <div class="flex items-center gap-3 p-3 bg-light-gray rounded-lg">
+                  <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-text-dark">{service}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Card from '../../components/ui/Card.astro';
+import CTA from '../../components/sections/CTA.astro';
+
+const appianCapabilities = [
+  {
+    name: 'Low-Code Development',
+    description: 'Build enterprise applications faster with visual development tools that reduce coding requirements while maintaining enterprise-grade quality.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+  },
+  {
+    name: 'Process Automation',
+    description: 'Automate complex business processes with intelligent workflows that adapt to your organization\'s needs and scale with growth.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>`,
+  },
+  {
+    name: 'Case Management',
+    description: 'Manage complex cases with dynamic workflows, intelligent routing, and comprehensive audit trails for compliance.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+  },
+  {
+    name: 'Robotic Process Automation',
+    description: 'Integrate RPA bots with your workflows to automate repetitive tasks and free your team for higher-value work.',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
+  },
+];
+
+const services = [
+  'Business Requirements Gathering',
+  'Solution Design & Architecture',
+  'Platform Configuration',
+  'Custom Development',
+  'System Integration',
+  'Data Migration',
+  'Implementation & Deployment',
+  'Project Management',
+  'User Training',
+  'Ongoing Support & Maintenance',
+];
+
+const useCases = [
+  {
+    title: 'Customer Onboarding',
+    description: 'Streamline customer onboarding with automated workflows and document collection.',
+  },
+  {
+    title: 'Loan Processing',
+    description: 'Accelerate loan origination and approval with intelligent process automation.',
+  },
+  {
+    title: 'Claims Management',
+    description: 'Handle insurance claims efficiently with case management and automated routing.',
+  },
+  {
+    title: 'Regulatory Compliance',
+    description: 'Ensure compliance with automated audit trails and policy enforcement.',
+  },
+];
+---
+
+<BaseLayout
+  title="Appian Partnership | Forefront Technologies"
+  description="Full end-to-end Appian consulting including requirements gathering, design, configuration, integration, migration, implementation, training, and support."
+>
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <Badge variant="default" class="bg-white/20 text-white">Partner</Badge>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
+            Appian Partnership
+          </h1>
+          <p class="text-xl text-white/80 mb-8">
+            Full end-to-end Appian consulting to help you build powerful low-code applications
+            that automate processes, manage cases, and transform your business operations.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button href="/contact" variant="secondary" class="bg-white text-primary-blue hover:bg-white/90">
+              Start Your Project
+            </Button>
+            <Button href="/services/consulting" variant="outline" class="border-white/30 text-white hover:bg-white/10">
+              Our Services
+            </Button>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-center justify-center mb-6">
+              <img src="/logos/logo-appian-rebrand.svg" alt="Appian" class="h-16 w-auto" />
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold mb-2">10x</div>
+              <div class="text-white/70">Faster App Development</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <Badge variant="primary" class="mb-4">Capabilities</Badge>
+        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+          Appian Platform Capabilities
+        </h2>
+        <p class="text-lg text-text-muted">
+          Leverage the full power of Appian's low-code platform for your enterprise needs.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {appianCapabilities.map((capability) => (
+          <div class="bg-light-gray rounded-xl p-6">
+            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+              <Fragment set:html={capability.icon} />
+            </div>
+            <h3 class="text-xl font-bold text-dark-blue font-display mb-3">
+              {capability.name}
+            </h3>
+            <p class="text-text-muted">
+              {capability.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-20 bg-light-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <Badge variant="primary" class="mb-4">Services</Badge>
+          <h2 class="text-3xl font-bold text-dark-blue font-display mb-6">
+            End-to-End Appian Services
+          </h2>
+          <p class="text-text-muted mb-8">
+            From initial requirements gathering to ongoing support, we provide comprehensive
+            Appian services to ensure your success.
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            {services.map((service) => (
+              <div class="flex items-center gap-2 text-text-dark">
+                <svg class="w-5 h-5 text-primary-blue flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm">{service}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold text-dark-blue font-display mb-6">
+            Common Use Cases
+          </h3>
+          <div class="space-y-4">
+            {useCases.map((useCase) => (
+              <div class="p-4 bg-light-gray rounded-xl">
+                <h4 class="font-bold text-dark-blue mb-1">{useCase.title}</h4>
+                <p class="text-text-muted text-sm">{useCase.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
