@@ -23,27 +23,27 @@
 
     <!-- Video Container -->
     <div class="relative group cursor-pointer animate-on-scroll stagger-2" id="video-container">
-      <!-- Video element (hidden until play) -->
+      <!-- Video element (hidden until play, lazy loaded) -->
       <video
         id="showcase-video"
         class="w-full aspect-video rounded-2xl shadow-2xl hidden"
         controls
-        preload="metadata"
+        preload="none"
+        poster="/video-poster.jpg"
       >
-        <source src="/forefront_technologies+(Original)-v.mp4" type="video/mp4" />
+        <source data-src="/forefront_technologies+(Original)-v.mp4" type="video/mp4" />
       </video>
 
       <!-- Thumbnail/Poster overlay -->
       <div id="video-poster" class="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10 transition-all duration-500">
-        <!-- Video as poster (muted, showing first frame) -->
-        <video
+        <!-- Static poster image (much faster than video) -->
+        <img
+          src="/video-poster.jpg"
+          alt="Forefront Technologies company overview video"
           class="w-full aspect-video object-cover"
-          muted
-          preload="metadata"
-          poster=""
-        >
-          <source src="/forefront_technologies+(Original)-v.mp4#t=0.5" type="video/mp4" />
-        </video>
+          loading="lazy"
+          decoding="async"
+        />
 
         <!-- Gradient overlay -->
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
@@ -99,7 +99,12 @@
   const showcaseVideo = document.getElementById('showcase-video') as HTMLVideoElement;
   const durationDisplay = document.getElementById('video-duration');
 
-  // Get video duration
+  // Set static duration (avoid loading video just for duration)
+  if (durationDisplay) {
+    durationDisplay.textContent = '1:30';
+  }
+
+  // Get video duration once loaded
   showcaseVideo?.addEventListener('loadedmetadata', () => {
     const duration = showcaseVideo.duration;
     const minutes = Math.floor(duration / 60);
@@ -109,9 +114,14 @@
     }
   });
 
-  // Play video on click
+  // Play video on click - lazy load the source
   playButton?.addEventListener('click', () => {
     if (videoPoster && showcaseVideo) {
+      const source = showcaseVideo.querySelector('source');
+      if (source && source.dataset.src && !source.src) {
+        source.src = source.dataset.src;
+        showcaseVideo.load();
+      }
       videoPoster.classList.add('hidden');
       showcaseVideo.classList.remove('hidden');
       showcaseVideo.play();
