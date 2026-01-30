@@ -49,33 +49,53 @@ const stats = [
   description="Learn about Forefront Technologies - 24+ years of enterprise document management expertise, serving Fortune 500 companies and government agencies from Burlington, NC."
 >
   <!-- Hero Section -->
-  <section class="relative py-20 bg-gradient-to-br from-dark-blue to-primary-blue text-white overflow-hidden">
-    <div class="absolute inset-0 opacity-10">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.2),transparent_50%)]"></div>
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"></div>
+    <div class="absolute inset-0 opacity-40">
+      <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-gradient-to-br from-blue-500/30 to-transparent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-gradient-to-tl from-indigo-500/20 to-transparent rounded-full blur-3xl"></div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <Badge variant="default" class="bg-white/20 text-white mb-4">About Us</Badge>
-        <h1 class="text-4xl sm:text-5xl font-bold font-display mb-6">
-          Forefront, One Step Ahead.
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-indigo-500/20 border border-blue-400/30 backdrop-blur-sm mb-6">
+          <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+          <span class="text-sm font-medium text-blue-300">About Us</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 leading-tight text-white">
+          Forefront,
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-blue-400">One Step Ahead.</span>
         </h1>
-        <p class="text-xl text-white/80 leading-relaxed">
+
+        <p class="text-xl text-slate-300 leading-relaxed mb-8">
           World-class Records Management and Enterprise Content Management systems and services
           for organizations of all sizes. The original Documentum Services Partner with more
           than 24 years of experience.
         </p>
+
+        <div class="flex flex-wrap gap-4">
+          <Button href="/contact" variant="secondary" class="bg-white text-slate-900 hover:bg-white/90 font-semibold px-8">
+            Get In Touch
+          </Button>
+          <Button href="/resources" variant="outline-light">
+            View Resources
+          </Button>
+        </div>
       </div>
     </div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
   </section>
 
   <!-- Stats Bar -->
-  <section class="py-8 bg-white border-b border-gray-100">
+  <section class="py-12 bg-gradient-to-r from-slate-50 via-blue-50 to-slate-50 border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
         {stats.map((stat) => (
-          <div class="text-center">
-            <div class="text-3xl md:text-4xl font-bold text-primary-blue font-display">{stat.value}</div>
-            <div class="text-sm text-text-muted mt-1">{stat.label}</div>
+          <div class="text-center group">
+            <div class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-indigo-500 font-display group-hover:scale-110 transition-transform">{stat.value}</div>
+            <div class="text-sm text-text-muted mt-2 font-medium">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -115,22 +135,25 @@ const stats = [
             </p>
           </div>
           <div class="mt-8">
-            <Button href="/contact">
+            <Button href="https://irp.cdn-website.com/bf2d6261/files/uploaded/Forefront Capabilities Statement Blue-02-2024-7c68924f.pdf" target="_blank">
               Download Capabilities Statement
+              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
             </Button>
           </div>
         </div>
 
         <!-- Timeline -->
         <div class="relative">
-          <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-primary-blue/20"></div>
+          <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-blue via-indigo-500 to-blue-300"></div>
           <div class="space-y-6">
-            {timeline.map((item) => (
-              <div class="relative pl-12">
-                <div class="absolute left-0 w-8 h-8 bg-primary-blue rounded-full flex items-center justify-center">
+            {timeline.map((item, index) => (
+              <div class="relative pl-12 group">
+                <div class="absolute left-0 w-8 h-8 bg-gradient-to-br from-primary-blue to-indigo-500 rounded-full flex items-center justify-center shadow-lg shadow-primary-blue/30 group-hover:scale-110 transition-transform">
                   <div class="w-3 h-3 bg-white rounded-full"></div>
                 </div>
-                <div class="bg-light-gray rounded-xl p-4">
+                <div class="bg-gradient-to-br from-slate-50 to-blue-50 rounded-xl p-4 border border-slate-100 group-hover:shadow-lg group-hover:border-blue-100 transition-all">
                   <div class="text-sm font-bold text-primary-blue mb-1">{item.year}</div>
                   <div class="font-semibold text-dark-blue">{item.event}</div>
                   <div class="text-sm text-text-muted">{item.description}</div>
@@ -144,27 +167,29 @@ const stats = [
   </section>
 
   <!-- Our Values -->
-  <section class="py-20 bg-light-gray">
+  <section class="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <Badge variant="primary" class="mb-4">Our Values</Badge>
-        <h2 class="text-3xl font-bold text-dark-blue font-display mb-4">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-4">
+          <span class="text-sm font-medium text-white">Our Values</span>
+        </div>
+        <h2 class="text-3xl font-bold text-white font-display mb-4">
           What Drives Us Forward
         </h2>
-        <p class="text-lg text-text-muted">
+        <p class="text-lg text-slate-300">
           Our core values shape every interaction and guide our approach to delivering
           exceptional solutions for our clients.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {values.map((value) => (
-          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-shadow">
-            <div class="w-12 h-12 bg-primary-blue/10 rounded-xl flex items-center justify-center text-primary-blue mb-4">
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-white/20 transition-all group">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform">
               <Fragment set:html={value.icon} />
             </div>
-            <h3 class="text-lg font-bold text-dark-blue font-display mb-2">{value.title}</h3>
-            <p class="text-text-muted text-sm">{value.description}</p>
+            <h3 class="text-lg font-bold text-white font-display mb-2">{value.title}</h3>
+            <p class="text-slate-400 text-sm">{value.description}</p>
           </div>
         ))}
       </div>
@@ -193,38 +218,41 @@ const stats = [
           </p>
           <ul class="space-y-3 mb-8">
             <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
-              <span class="text-text-dark">Section 508 Compliance</span>
+              <span class="text-dark-blue font-medium">Section 508 Compliance</span>
             </li>
             <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
-              <span class="text-text-dark">DoD 5015.2 Certified</span>
+              <span class="text-dark-blue font-medium">DoD 5015.2 Certified</span>
             </li>
             <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
-              <span class="text-text-dark">FIPS 140-2 Compliant</span>
+              <span class="text-dark-blue font-medium">FIPS 140-2 Compliant</span>
             </li>
             <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-primary-blue flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
               </svg>
-              <span class="text-text-dark">GSA Multi Award Schedule</span>
+              <span class="text-dark-blue font-medium">GSA Multi Award Schedule</span>
             </li>
           </ul>
-          <Button href="/contact">
+          <Button href="https://irp.cdn-website.com/bf2d6261/files/uploaded/VPAT%20508.pdf" target="_blank">
             Download 508 VPAT
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
           </Button>
         </div>
-        <div class="bg-light-gray rounded-2xl p-8">
+        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 border border-emerald-100">
           <div class="text-center">
-            <div class="w-20 h-20 bg-primary-blue/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <svg class="w-10 h-10 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-24 h-24 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-emerald-200">
+              <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
             </div>
@@ -232,14 +260,18 @@ const stats = [
             <p class="text-text-muted mb-6">
               Our solutions meet federal accessibility and security standards
             </p>
-            <div class="space-y-2">
-              <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-lg">
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-sm font-medium text-text-dark">508 Compliant</span>
+            <div class="flex flex-wrap justify-center gap-3">
+              <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                <span class="text-sm font-medium text-dark-blue">508 Compliant</span>
               </div>
-              <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-lg ml-2">
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-sm font-medium text-text-dark">DoD 5015.2</span>
+              <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                <span class="text-sm font-medium text-dark-blue">DoD 5015.2</span>
+              </div>
+              <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                <span class="text-sm font-medium text-dark-blue">FIPS 140-2</span>
               </div>
             </div>
           </div>
